@@ -12,13 +12,13 @@ const R2 := "Retro Sounds 2/Audio/"
 const JING := "Music Jingles/"
 
 const BANK := {
-	shot_pistol = [[[SCI + "explosionCrunch_000"], -5.0, 2.3], [[SCI + "laserSmall_001"], 0.0, 1.0]],
-	shot_heavy = [[[SCI + "explosionCrunch_000"], 0.0, 1.45], [[SCI + "laserSmall_004"], -1.0, 0.85]],
-	shot_smg = [[[SCI + "explosionCrunch_000"], -7.0, 2.9], [[SCI + "laserSmall_002"], 0.0, 1.2]],
-	shot_rifle = [[[SCI + "explosionCrunch_000"], -1.0, 1.85], [[SCI + "laserSmall_004"], -3.0, 1.15]],
-	shot_rifle2 = [[[SCI + "explosionCrunch_000"], -3.0, 2.2], [[SCI + "laserSmall_003"], 1.0, 1.1]],
-	shot_shotgun = [[[SCI + "explosionCrunch_003"], 0.0, 1.35], [[SCI + "impactMetal_001"], -3.0, 0.9]],
-	shot_sniper = [[[SCI + "explosionCrunch_001"], 1.0, 1.1], [[SCI + "laserLarge_001", SCI + "laserLarge_000"], -2.0, 0.95]],
+	shot_pistol = [[[SCI + "laserSmall_001"], 2.0, 1.1], [[SCI + "laserRetro_002"], -8.0, 1.5], [[SCI + "explosionCrunch_000"], -13.0, 2.3]],
+	shot_heavy = [[[SCI + "laserSmall_004"], 2.0, 0.75], [[SCI + "laserLarge_002"], -6.0, 1.3], [[SCI + "explosionCrunch_000"], -8.0, 1.45]],
+	shot_smg = [[[SCI + "laserSmall_002"], 2.0, 1.3], [[SCI + "explosionCrunch_000"], -15.0, 2.9]],
+	shot_rifle = [[[SCI + "laserSmall_004"], 2.0, 1.0], [[SCI + "laserRetro_000"], -8.0, 1.4], [[SCI + "explosionCrunch_000"], -10.0, 1.85]],
+	shot_rifle2 = [[[SCI + "laserSmall_003"], 3.0, 1.05], [[SCI + "laserRetro_001"], -8.0, 1.5], [[SCI + "explosionCrunch_000"], -11.0, 2.2]],
+	shot_shotgun = [[[SCI + "laserLarge_003"], 1.0, 1.2], [[SCI + "laserSmall_000"], 0.0, 0.7], [[SCI + "explosionCrunch_003"], -6.0, 1.35]],
+	shot_sniper = [[[SCI + "laserLarge_001", SCI + "laserLarge_000"], 3.0, 0.9], [[SCI + "explosionCrunch_001"], -5.0, 1.1]],
 	dry = [[[INT + "click_001"], -4.0, 1.3]],
 	reload_out = [[[RPG + "metalLatch"], -9.0, 1.1]],
 	reload_in = [[[IMP + "impactMetal_light_001", IMP + "impactMetal_light_004"], -6.0, 0.9]],
@@ -49,9 +49,32 @@ const BANK := {
 	flash = [[[SCI + "explosionCrunch_002"], 2.0, 1.5]],
 	ring = [[[SCI + "forceField_001"], -10.0, 2.6]],
 	smoke = [[[SCI + "thrusterFire_000"], -8.0, 1.2]],
+	car_fire = [[[SCI + "thrusterFire_001"], -4.0, 0.8]],
+	crumble = [[[IMP + "impactWood_medium_000", IMP + "impactWood_medium_001", IMP + "impactWood_medium_002"], -5.0, 1.1]],
+	shield_up = [[[SCI + "forceField_000"], -2.0, 1.1], [[SCI + "doorOpen_001"], -10.0, 1.4]],
+	shield_down = [[[SCI + "forceField_003"], -5.0, 0.8]],
+	shield_hit = [[[SCI + "forceField_002", SCI + "forceField_004"], -9.0, 1.8]],
+	shield_break = [[[SCI + "explosionCrunch_002"], -3.0, 1.9], [[SCI + "forceField_001"], -2.0, 0.6]],
+	warp_in = [[[SCI + "lowFrequency_explosion_000"], -15.0, 0.7], [[SCI + "thrusterFire_003"], -12.0, 1.5], [[SCI + "forceField_003"], -23.0, 0.45]],
+	warp_out = [[[SCI + "forceField_000"], -21.0, 0.6], [[SCI + "lowFrequency_explosion_001"], -15.0, 0.75], [[SCI + "thrusterFire_003"], -12.0, 1.9]],
+	cruiser_shot = [[[SCI + "laserLarge_000", SCI + "laserLarge_001", SCI + "laserLarge_004"], 5.0, 0.42], [[SCI + "explosionCrunch_001"], -4.0, 0.6]],
+	cruiser_gun = [[[SCI + "laserSmall_000", SCI + "laserSmall_002"], -3.0, 0.7], [[SCI + "explosionCrunch_000"], -12.0, 1.6]],
+	rocket = [[[SCI + "thrusterFire_002"], -7.0, 1.3], [[SCI + "explosionCrunch_000"], -10.0, 0.9]],
+	thunder = [[[SCI + "lowFrequency_explosion_000", SCI + "lowFrequency_explosion_001"], -10.0, 0.5], [[SCI + "explosionCrunch_004"], -22.0, 0.35]],
+	tank_shot = [[[SCI + "laserLarge_000", SCI + "laserLarge_004"], -3.0, 0.6], [[SCI + "explosionCrunch_001"], -9.0, 0.8]],
+	tank_gun = [[[SCI + "laserSmall_000", SCI + "laserSmall_002"], -8.0, 0.85]],
+	tank_hatch = [[[SCI + "doorOpen_001"], -8.0, 0.7]],
+	flak = [[[SCI + "laserLarge_003"], -9.0, 0.85], [[SCI + "explosionCrunch_000"], -14.0, 1.2]],
+	fighter_down = [[[SCI + "explosionCrunch_001", SCI + "explosionCrunch_002"], -5.0, 0.8]],
+	cruiser_hit = [[[SCI + "explosionCrunch_004"], -3.0, 0.55], [[SCI + "lowFrequency_explosion_000", SCI + "lowFrequency_explosion_001"], -2.0, 0.75], [[IMP + "impactPunch_heavy_002", IMP + "impactPunch_heavy_003"], -5.0, 0.4]],
+	flare = [[[SCI + "thrusterFire_002"], -4.0, 1.3], [[INT + "confirmation_004"], -4.0, 0.7]],
+	zone_taken = [[[INT + "confirmation_004"], -5.0, 1.0]],
+	zone_lost = [[[INT + "error_005"], -6.0, 0.9]],
 	bounce = [[[IMP + "impactMetal_light_001", IMP + "impactTin_medium_001"], -8.0, 1.1]],
 	throw = [[[FOL + "Woosh/woosh5", FOL + "Woosh/woosh8"], -6.0, 1.1]],
 	pin = [[[RPG + "metalClick"], 0.0, 1.7]],
+	boost = [[[SCI + "forceField_001"], -8.0, 1.8], [[RPG + "metalClick"], -4.0, 1.2]],
+	station = [[[RPG + "handleSmallLeather2"], -2.0, 0.8], [[SCI + "doorOpen_001"], -10.0, 1.5]],
 	buy = [[[RPG + "handleSmallLeather2"], -2.0, 1.1], [[INT + "confirmation_001"], -14.0, 1.3]],
 	deny = [[[INT + "error_004"], -10.0, 0.8]],
 	pickup = [[[RPG + "beltHandle2"], -4.0, 1.0]],
@@ -82,6 +105,10 @@ var _speech: AudioStreamPlayer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	# Когда звуков много, они складываются: ограничитель не даёт сумме оглушить
+	var limiter := AudioEffectHardLimiter.new()
+	limiter.ceiling_db = -3.0
+	AudioServer.add_bus_effect(0, limiter)
 	for i in 16:
 		_ui.append(_player())
 	for i in 72:

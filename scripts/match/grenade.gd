@@ -21,6 +21,8 @@ func _ready() -> void:
 	add_child(m)
 	if kind == "smoke":
 		fuse = 1.4
+	elif kind in ["dome", "flare"]:
+		fuse = 0.5
 
 
 func _physics_process(delta: float) -> void:
@@ -41,7 +43,7 @@ func _physics_process(delta: float) -> void:
 				_rest = true
 		rotation += Vector3(vel.length(), 0, vel.length() * 0.6) * delta
 	fuse -= delta
-	if fuse <= 0.0 and (kind != "smoke" or _rest or _age > 4.0):
+	if fuse <= 0.0 and (kind in ["he", "flash"] or _rest or _age > 4.0):
 		_pop()
 
 
@@ -50,4 +52,6 @@ func _pop() -> void:
 		"he": game.explode(global_position, 7.0, 98.0, thrower, "he")
 		"flash": game.flash(global_position, thrower)
 		"smoke": game.add_smoke(global_position)
+		"dome": game.add_dome(global_position, thrower)
+		"flare": game.call_cruiser(global_position, thrower)
 	queue_free()

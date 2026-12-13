@@ -15,6 +15,17 @@ const DEFUSE_TIME := 10.0
 const DEFUSE_KIT := 5.0
 const USE_REACH := 1.9
 const STEP := 0.35
+# Переносной щит: дуга на уровне плеч. Живот, ноги, бока и спина открыты
+const SHIELD_R := 0.85
+const SHIELD_HALF := 0.8                          # половина дуги в радианах, около 46°
+const SHIELD_LOW := 1.0
+const FLARE_THROW := 26.0                # флаер летит дальше гранаты: метров до 45
+const SHIELD_HIGH := 1.9
+# Стимулятор штурмовика
+const BOOST_TIME := 6.0
+const BOOST_HEAL := 40.0
+const BOOST_RUN := 1.25
+const BOOST_RELOAD := 1.6
 
 var game: Match
 var team := Game.T
@@ -35,14 +46,23 @@ var kills := 0
 var deaths := 0
 var assists := 0
 var round_kills := 0
+var captures := 0
+var spawn_pos := Vector3.ZERO
 var damage_from := {}
 
 var items := {}                                  # Slot → Weapons.Item
-var nades := {he = 0, flash = 0, smoke = 0}
+var nades := {he = 0, flash = 0, smoke = 0, dome = 0, flare = 0}
 var nade_id := "he"
 var has_bomb := false
 var drop_lock := 0.0                              # пауза перед повторным подбором бомбы
 var last_shot := -9.0
+var bought := {}                                  # гранаты, купленные за эту жизнь (режимы с возрождением)
+var flare_next := 0.0                             # когда снова можно купить флаер
+var shield_left := INF                            # остаток щита за эту жизнь: новая пушка его не чинит
+var role := -1                                    # класс в большой битве, номер в Weapons.ROLES
+var skill_at := 0.0                               # когда снова готова способность класса
+var boost_until := 0.0
+var marked_until := 0.0                           # подсвечен датчиком врага
 var slot: int = Weapons.Slot.PISTOL
 var last_slot: int = Weapons.Slot.KNIFE
 
@@ -69,7 +89,11 @@ var use_left := 0.0
 var use_total := 1.0
 var use_kind := ""
 
+var torch: Node3D                                 # фонарик, появляется только в темноте
+var tank: Tank                                   # боец внутри танка: ходит и стреляет танк, а не он
+var double: Actor                                 # напарник по подмене в режиме наблюдателя
 var model: CharacterModel
+var panel: EnergyShield
 var _shape: CapsuleShape3D
 var _col: CollisionShape3D
 var _cooldown := 0.0
@@ -96,14 +120,25 @@ func _ready() -> void:
 	add_child(_col)
 	model = CharacterModel.new()
 	add_child(model)
+	panel = EnergyShield.make(EnergyShield.arc_mesh(SHIELD_R, SHIELD_HALF, SHIELD_HIGH - SHIELD_LOW), 0, 1.0, 4.0)
+	panel.hide()
+	add_child(panel)
 
 
 func spawn(pos: Vector3, look: Vector3) -> void:
 	alive = true
+	if double:
+		double.hide()
 	hp = 100.0
+	if tank:
+		tank.leave()
 	damage_from.clear()
 	round_kills = 0
+	bought.clear()
+	shield_left = INF
+	panel.set_side(game.side_of(team))
 	global_position = pos
+	spawn_pos = pos
 	velocity = Vector3.ZERO
 	var d := look - pos
 	yaw = atan2(-d.x, -d.z)
@@ -121,10 +156,16 @@ func spawn(pos: Vector3, look: Vector3) -> void:
 	want_use = false
 	wish = Vector3.ZERO
 	_col.disabled = false
-	model.setup(team, index)
+	boost_until = 0.0
+	marked_until = 0.0
+	model.setup(team, index, role)
 	if is_player:
 		model.set_shadow_only(true)
 	show()
+	if game.map.lit > 0.0 and torch == null:
+		_make_torch()
+	if torch and not is_player:
+		torch.show()
 	_set_crouch(false)
 	if not items.has(Weapons.Slot.KNIFE):
 		items[Weapons.Slot.KNIFE] = Weapons.Item.new("knife")
@@ -133,17 +174,58 @@ func spawn(pos: Vector3, look: Vector3) -> void:
 	for it in items.values():
 		it.ammo = it.def.mag
 		it.reserve = it.def.reserve
+		it.shield = it.def.get("shield", 0.0)
 	equip(Weapons.Slot.PRIMARY if items.has(Weapons.Slot.PRIMARY) else Weapons.Slot.PISTOL, true)
 
 
 ## Потеря всего снаряжения (после смерти или смены сторон).
 func strip() -> void:
 	items.clear()
-	nades = {he = 0, flash = 0, smoke = 0}
+	nades = {he = 0, flash = 0, smoke = 0, dome = 0, flare = 0}
 	armor = 0.0
 	helmet = false
 	kit = false
 	has_bomb = false
+
+
+## Занимает место другого бойца: позиция, здоровье, снаряжение, счёт. Тот уходит с поля.
+func take_over(a: Actor) -> void:
+	double = a
+	a.double = self
+	team = a.team
+	strip()
+	if a.alive:
+		spawn(a.global_position, a.global_position + a.forward() * Vector3(1, 0, 1))
+	else:
+		alive = false
+		_col.disabled = true
+		panel.hide()
+		hide()
+	for k in ["hp", "armor", "helmet", "kit", "money", "kills", "deaths", "assists", "round_kills", "captures", "spawn_pos",
+			"damage_from", "items", "nades", "nade_id", "has_bomb", "drop_lock", "last_shot", "bought", "shield_left", "protected_until", "flare_next", "role", "skill_at", "boost_until", "marked_until"]:
+		set(k, a.get(k))
+	# Словари теперь принадлежат новому бойцу
+	a.items = {}
+	a.bought = {}
+	a.damage_from = {}
+	a.strip()
+	var t := a.tank
+	if t:
+		t.leave()
+	if a.alive:
+		pitch = a.pitch
+		slot = Weapons.Slot.KNIFE
+		equip(a.slot, true)
+		a.alive = false
+		a.velocity = Vector3.ZERO
+		a.use_kind = ""
+		a.zoom = 0
+		a._col.disabled = true
+		a.panel.hide()
+		a.hide()
+		on_round_start()
+		if t:
+			t.enter(self)
 
 
 # --- Данные ---------------------------------------------------------------
@@ -164,14 +246,20 @@ func def() -> Dictionary:
 
 
 func eye_pos() -> Vector3:
+	if tank:
+		return tank.sight()
 	return global_position + Vector3(0, eye, 0)
 
 
 func view_basis() -> Basis:
+	if tank:
+		return tank.mg_view()
 	return Basis.from_euler(Vector3(pitch + deg_to_rad(punch.y), yaw - deg_to_rad(punch.x), 0))
 
 
 func muzzle() -> Vector3:
+	if tank:
+		return tank.mg_pos()
 	return model.muzzle_pos()
 
 
@@ -180,6 +268,8 @@ func forward() -> Vector3:
 
 
 func chest_pos() -> Vector3:
+	if tank:
+		return tank.sight()
 	return global_position + Vector3(0, 0.75 if crouched else 1.1, 0)
 
 
@@ -199,6 +289,8 @@ func max_speed() -> float:
 		s *= 0.4
 	elif want_walk:
 		s *= 0.52
+	if game.now < boost_until:
+		s *= BOOST_RUN
 	return s * slow
 
 
@@ -221,11 +313,12 @@ func spread() -> float:
 # --- Кадр физики ------------------------------------------------------------
 
 func tick(delta: float) -> void:
-	if not alive:
-		return
+	if not alive or tank:
+		return  # в танке всё делает Tank.tick
 	_tick_use(delta)
 	_tick_move(delta)
 	_tick_weapon(delta)
+	_tick_shield()
 	rotation.y = yaw
 	model.animate(velocity.rotated(Vector3.UP, -yaw), is_on_floor(), crouched, pitch + deg_to_rad(punch.y * 0.6), delta)
 
@@ -311,7 +404,7 @@ func _step_up(motion: Vector3) -> void:
 
 
 func _surface() -> String:
-	return game.map.surface if global_position.y < 0.3 else "step_hard"
+	return game.map.surface if global_position.y < game.map.height(global_position.x, global_position.z) + 0.3 else "step_hard"
 
 
 # --- Оружие ---------------------------------------------------------------
@@ -332,7 +425,7 @@ func _tick_weapon(delta: float) -> void:
 		return
 
 	if reload_left > 0.0:
-		reload_left -= delta
+		reload_left -= delta * (BOOST_RELOAD if game.now < boost_until else 1.0)
 		var full: float = def().reload
 		model.set_reload(clampf(minf(reload_left, full - reload_left) * 4.0, 0.0, 1.0))
 		if reload_left <= 0.0:
@@ -347,7 +440,7 @@ func _tick_weapon(delta: float) -> void:
 	if use_kind != "" or _cooldown > 0.0 or game.frozen():
 		return
 	match slot:
-		Weapons.Slot.PRIMARY, Weapons.Slot.PISTOL:
+		Weapons.Slot.PRIMARY, Weapons.Slot.PISTOL, Weapons.Slot.HEAVY:
 			var it := item()
 			if want_fire and (it.def.auto or just):
 				if it.ammo <= 0:
@@ -369,14 +462,17 @@ func _shoot(it: Weapons.Item) -> void:
 	it.ammo -= 1
 	_cooldown = 60.0 / d.rpm
 	protected_until = 0.0
-	game.fire(self, d, spread())
+	if d.has("rocket"):
+		game.launch(self, spread())
+	else:
+		game.fire(self, d, spread())
 	# Отдача: сначала вверх, затем ствол водит из стороны в сторону.
 	var up: float = d.kick * (1.0 if heat < 8.0 else 0.3)
 	punch.y = minf(punch.y + up, 11.0)
 	punch.x += d.side * (sin(heat * 0.55) * minf(heat / 5.0, 1.0) + randf_range(-0.45, 0.45))
 	heat += 1.0
 	_since_shot = 0.0
-	model.shot()
+	model.shot(game.side_of(team))
 	on_shot()
 	if zoom > 0:
 		zoom = 0
@@ -415,8 +511,8 @@ func equip(s: int, silent := false) -> bool:
 				return false
 			if slot == s:    # повторное нажатие листает гранаты
 				var i := Weapons.NADES.find(nade_id)
-				for k in 3:
-					i = (i + 1) % 3
+				for k in Weapons.NADES.size():
+					i = (i + 1) % Weapons.NADES.size()
 					if nades[Weapons.NADES[i]] > 0:
 						break
 				nade_id = Weapons.NADES[i]
@@ -467,7 +563,7 @@ func equip_best() -> void:
 
 
 func nade_count() -> int:
-	return nades.he + nades.flash + nades.smoke
+	return nades.he + nades.flash + nades.smoke + nades.dome + nades.flare
 
 
 func throw_grenade(power: float) -> void:
@@ -493,7 +589,8 @@ func _release_grenade() -> void:
 
 
 func throw_velocity(power: float) -> Vector3:
-	return (forward() + Vector3(0, 0.18, 0)).normalized() * (17.5 * power) + velocity * 0.6
+	var force: float = FLARE_THROW if nade_id == "flare" else 17.5
+	return (forward() + Vector3(0, 0.18, 0)).normalized() * (force * power) + velocity * 0.6
 
 
 ## Взять оружие; прежнее того же слота возвращается, чтобы его выбросить.
@@ -506,6 +603,23 @@ func give(it: Weapons.Item, switch := true) -> Weapons.Item:
 			slot = -1
 		equip(s)
 	return old
+
+
+# --- Классы большой битвы -----------------------------------------------------------
+
+## Способность класса: стимулятор или предмет на земле. true — сработала.
+func use_skill() -> bool:
+	if role < 0 or not alive or tank or game.now < skill_at or game.frozen():
+		return false
+	var r: Dictionary = Weapons.ROLES[role]
+	skill_at = game.now + r.pause
+	if r.has("kind"):
+		game.place_station(self, r.kind)
+	else:
+		hp = minf(100.0, hp + BOOST_HEAL)
+		boost_until = game.now + BOOST_TIME
+		Sfx.at("boost", chest_pos(), 0.0, 18.0)
+	return true
 
 
 # --- Бомба ------------------------------------------------------------------
@@ -548,11 +662,81 @@ func _tick_use(delta: float) -> void:
 			game.bomb.defuse(self)
 
 
+# --- Переносной щит -----------------------------------------------------------
+
+## Щит стоит, пока пушка в руках. На время перезарядки он гаснет.
+func shield_up() -> bool:
+	if not alive or tank or slot != Weapons.Slot.PRIMARY or reload_left > 0.0 or use_kind != "":
+		return false
+	var it := item()
+	return it != null and it.shield > 0.0
+
+
+func _shield_base() -> float:
+	return -0.45 if crouched else 0.0
+
+
+func _tick_shield() -> void:
+	var on := shield_up()
+	if on != panel.visible:
+		panel.visible = on
+		if on:
+			Sfx.at("shield_up", chest_pos(), -10.0, 14.0)
+	if on:
+		panel.position.y = SHIELD_LOW + _shield_base()
+		panel.set_power(item().shield / item().def.shield)
+
+
+## Смотрит ли щит на точку.
+func shield_faces(p: Vector3) -> bool:
+	var to := Vector2(p.x - global_position.x, p.z - global_position.z)
+	return shield_up() and absf(to.angle_to(Vector2(-sin(yaw), -cos(yaw)))) < SHIELD_HALF
+
+
+## Расстояние по лучу до щита, -1 — мимо. Изнутри наружу щит не мешает.
+func shield_ray(from: Vector3, dir: Vector3) -> float:
+	if not shield_up():
+		return -1.0
+	var m := Vector2(from.x - global_position.x, from.z - global_position.z)
+	var d := Vector2(dir.x, dir.z)
+	var a := d.length_squared()
+	if a < 0.0001:
+		return -1.0
+	var b := m.dot(d)
+	var disc := b * b - a * (m.length_squared() - SHIELD_R * SHIELD_R)
+	if disc < 0.0:
+		return -1.0
+	var t := (-b - sqrt(disc)) / a
+	if t < 0.0:
+		return -1.0
+	var p := from + dir * t
+	var y := p.y - global_position.y - _shield_base()
+	return t if y > SHIELD_LOW and y < SHIELD_HIGH and shield_faces(p) else -1.0
+
+
+func shield_struck(amount: float, pos: Vector3) -> void:
+	var it := item()
+	it.shield = maxf(0.0, it.shield - amount)
+	shield_left = it.shield
+	protected_until = 0.0
+	panel.hit(pos)
+	if it.shield > 0.0:
+		Sfx.at("shield_hit", pos, -2.0, 35.0)
+		return
+	panel.hide()
+	Sfx.at("shield_break", pos, 0.0, 45.0)
+	game.fx.burst(pos, Vector3.UP, Color.WHITE, 16, 4.0, 0.04, 0.4, game.fx.spark_mat(game.side_of(team)))
+	if is_player:
+		game.hud.hint("Щит разбит")
+
+
 # --- Урон -------------------------------------------------------------------
 
 ## Проверка луча по голове и корпусу. Возвращает {} или {dist, zone}.
 func ray_hit(from: Vector3, dir: Vector3) -> Dictionary:
 	var best := {}
+	if tank:
+		return best  # попадания принимает броня
 	var head := model.head_pos()
 	var t := _ray_sphere(from, dir, head, 0.27)
 	if t >= 0.0:
@@ -581,7 +765,7 @@ func _ray_sphere(from: Vector3, dir: Vector3, c: Vector3, radius: float) -> floa
 
 
 func hurt(amount: float, by: Actor, weapon: String, zone: String, from: Vector3) -> void:
-	if not alive or game.now < protected_until:
+	if not alive or tank or game.now < protected_until:
 		return
 	var pen: float = Weapons.DB.get(weapon, {}).get("pen", 0.6)
 	if weapon != "fall" and armor > 0.0 and (zone == "body" or (zone == "head" and helmet)):
@@ -597,19 +781,31 @@ func hurt(amount: float, by: Actor, weapon: String, zone: String, from: Vector3)
 		damage_from[by] = damage_from.get(by, 0.0) + amount
 	on_hurt(amount, by, from)
 	if hp <= 0.0:
-		die(by, weapon, zone == "head")
+		# Куда и как сильно толкнёт тело: взрыв бросает вверх, пуля — по направлению выстрела
+		var push := chest_pos() - from
+		push.y *= 0.4
+		push = push.normalized() * clampf(amount * 0.05, 2.0, 5.0)
+		if zone == "blast" or weapon in ["he", "car", "flare", "tank", "taran"]:
+			push = push.normalized() * 8.0 + Vector3(0, 5.0, 0)
+		elif weapon == "fall":
+			push = Vector3.ZERO
+		die(by, weapon, zone == "head", push)
 
 
-func die(by: Actor, weapon: String, head: bool) -> void:
+func die(by: Actor, weapon: String, head: bool, push := Vector3.ZERO) -> void:
 	alive = false
 	hp = 0.0
 	zoom = 0
 	use_kind = ""
 	want_fire = false
+	var speed := velocity
 	velocity = Vector3.ZERO
 	_col.disabled = true
+	panel.hide()
+	if torch:
+		torch.hide()
 	model.set_shadow_only(false)
-	model.die()
+	model.die(speed, push, head)
 	Sfx.at("death", global_position, 0.0, 30.0)
 	on_died(by)
 	game.actor_died(self, by, weapon, head)
@@ -620,6 +816,8 @@ func die(by: Actor, weapon: String, head: bool) -> void:
 func on_step(_rise: float) -> void: pass
 func on_shot() -> void: pass
 func on_equip() -> void: pass
+func _make_torch() -> void: pass
+func on_tank() -> void: pass                      # сел в танк или вылез
 func on_hurt(_amount: float, _by: Actor, _from: Vector3) -> void: pass
 func on_died(_by: Actor) -> void: pass
 func on_round_start() -> void: pass

@@ -4,7 +4,7 @@ extends Node3D
 
 const ROOT := "res://Assets/Animated Characters Bundle/"
 const SCALE := 0.48
-const ANIMS := {idle = "idle", run = "run", walk = "walk", crouch_idle = "crouch-idle", crouch_walk = "crouch-walk", jump = "jump", death = "death"}
+const ANIMS := {idle = "idle", run = "run", walk = "walk", crouch_idle = "crouch-idle", crouch_walk = "crouch-walk", jump = "jump"}
 const SKINS := [
 	["survivorMaleA", "survivorMaleB", "casualMaleA", "survivorFemaleA", "survivorFemaleB"],
 	["militaryMaleA", "militaryFemaleA", "militaryMaleA", "militaryFemaleA", "militaryMaleA"],
@@ -16,6 +16,8 @@ var rig: AimRig
 var skeleton: Skeleton3D
 var player: AnimationPlayer
 var dead := false
+var ragdoll: Ragdoll
+var hidden := false                      # от первого лица видна только тень
 var muzzle := Vector3(0, 0.02, -0.4)
 var _gun: Node3D
 var _gun_id := ""
@@ -37,19 +39,20 @@ static func _anims() -> AnimationLibrary:
 			if n.contains("Targeting"):
 				continue
 			var a: Animation = ap.get_animation(n).duplicate()
-			a.loop_mode = Animation.LOOP_NONE if k in ["death", "jump"] else Animation.LOOP_LINEAR
+			a.loop_mode = Animation.LOOP_NONE if k == "jump" else Animation.LOOP_LINEAR
 			_library.add_animation(k, a)
 		scn.free()
 	return _library
 
 
-func setup(team: int, index: int) -> void:
+func setup(team: int, index: int, role := -1) -> void:
 	for c in get_children():
 		c.free()
 	_extras.clear()
 	_gun = null
 	_gun_id = ""
 	dead = false
+	ragdoll = null
 	var body: Node3D = load(ROOT + "Models/GLB format/character-medium.glb").instantiate()
 	body.scale = Vector3.ONE * SCALE
 	add_child(body)
@@ -63,11 +66,12 @@ func setup(team: int, index: int) -> void:
 	m.rim = 0.35
 	m.rim_tint = 0.6
 	_mesh.material_override = m
+	_mesh.extra_cull_margin = 6.0          # тело может отлететь от места смерти
 
 	var col: Color = Game.TEAM_COLOR[team]
 	if team == Game.CT:
 		_attach("military-helmet", "Head", Vector3(0, 3.36, 0.0), Color("2f6fb0"), 1.08)
-		_attach("military-backpack", "UpperChest", Vector3(0, 1.95, -0.26), Color("2c4a6e"), 0.8)
+		_attach("military-backpack", "UpperChest", Vector3(0, 1.95, -0.26), Color("eef0f5") if role == 1 else Color("2c4a6e"), 0.8)
 	else:
 		var hats := ["cap", "military-beret", "beard", "farmer-cap", "cap"]
 		if hats[index % 5] == "beard":
@@ -75,7 +79,9 @@ func setup(team: int, index: int) -> void:
 			_attach("glasses-retro", "Head", Vector3(0, 3.32, 0.52), Color("15171c"), 1.1)
 		else:
 			_attach(hats[index % 5], "Head", Vector3(0, 3.5, 0.0), col.darkened(0.1), 1.08)
-		_attach("modern-backpack", "UpperChest", Vector3(0, 1.95, -0.26), col.darkened(0.25), 0.78)
+		_attach("modern-backpack", "UpperChest", Vector3(0, 1.95, -0.26), Color("eef0f5") if role == 1 else col.darkened(0.25), 0.78)
+	if role == 1:
+		_cross()
 
 	player = AnimationPlayer.new()
 	body.add_child(player)
@@ -86,7 +92,6 @@ func setup(team: int, index: int) -> void:
 
 	_flash = Node3D.new()
 	var light := OmniLight3D.new()
-	light.light_color = Color("ffd27a")
 	light.light_energy = 3.0
 	light.omni_range = 5.0
 	_flash.add_child(light)
@@ -95,6 +100,23 @@ func setup(team: int, index: int) -> void:
 	_flash.add_child(q)
 	_flash.hide()
 	add_child(_flash)
+
+
+## Красный крест на рюкзаке медика.
+func _cross() -> void:
+	var pack: Node3D = _extras.back()
+	var b := Weapons.bounds(pack)
+	var red := StandardMaterial3D.new()
+	red.albedo_color = Color("d8343f")
+	var s := b.size.x * 0.42
+	for size: Vector3 in [Vector3(s, s * 0.32, 0.04), Vector3(s * 0.32, s, 0.04)]:
+		var mi := MeshInstance3D.new()
+		var m := BoxMesh.new()
+		m.size = size
+		m.material = red
+		mi.mesh = m
+		mi.position = Vector3(b.get_center().x, b.get_center().y, b.position.z - 0.01)
+		pack.add_child(mi)
 
 
 func _attach(file: String, bone: String, at: Vector3, tint: Color, s: float) -> void:
@@ -131,7 +153,7 @@ func set_weapon(id: String) -> void:
 	rig.gun = _gun
 	var slot: int = Weapons.DB[id].slot
 	var length: float = _gun.get_meta("length", 0.4)
-	rig.two_hands = slot in [Weapons.Slot.PRIMARY, Weapons.Slot.PISTOL, Weapons.Slot.BOMB]
+	rig.two_hands = slot in [Weapons.Slot.PRIMARY, Weapons.Slot.HEAVY, Weapons.Slot.PISTOL, Weapons.Slot.BOMB]
 	rig.base = Vector3(-0.2, 0.02, 0.62 + length * 0.35)
 	rig.grip = Vector3(0, -0.08, length * 0.2)
 	rig.fore = Vector3(0, -0.05, -length * 0.2)
@@ -153,9 +175,11 @@ func set_weapon(id: String) -> void:
 
 
 func set_shadow_only(on: bool) -> void:
+	hidden = on
 	var mode := GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if on else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	for g: GeometryInstance3D in skeleton.find_children("*", "GeometryInstance3D", true, false):
 		g.cast_shadow = mode
+		g.layers = DayLight.OWN if on else 1
 
 
 ## local_vel — скорость в осях бойца (вперёд = -Z).
@@ -197,11 +221,14 @@ func animate(local_vel: Vector3, grounded: bool, crouched: bool, pitch: float, d
 			_flash.hide()
 
 
-func shot() -> void:
+## side: 0 — свои, 1 — враги (цвет вспышки).
+func shot(side: int) -> void:
 	rig.kick = 1.0
+	_flash.get_child(0).light_color = Fx.BOLT_COLOR[side]
+	_flash.get_child(1).material_override = Fx.flash_mat(side)
 	_flash.global_position = muzzle_pos()
 	_flash.rotation.z = randf() * TAU
-	_flash.show()
+	_flash.visible = not hidden
 	_flash_t = 0.045
 
 
@@ -223,12 +250,14 @@ func head_pos() -> Vector3:
 	return g.origin + g.basis.y.normalized() * 0.24
 
 
-func die() -> void:
+## speed — скорость бойца, push — направление и сила последнего попадания.
+func die(speed: Vector3, push: Vector3, head: bool) -> void:
 	dead = true
 	rig.active = false
-	rig.leg_yaw = 0.0
-	rotation.y = PI
 	_flash.hide()
 	set_weapon("")
-	player.speed_scale = 1.0
-	player.play("death", 0.1)
+	player.stop(true)
+	ragdoll = Ragdoll.new()
+	add_child(ragdoll)
+	ragdoll.start(skeleton, rig.pose, speed)
+	ragdoll.hit(push.normalized(), push.length(), head)

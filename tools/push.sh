@@ -6,10 +6,17 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-GODOT="${GODOT:-/d/SteamLibrary/steamapps/common/Godot Engine/godot.windows.opt.tools.64.exe}"
+# Godot из Steam: берём первую найденную папку, другой путь можно задать переменной GODOT.
+if [[ -z "${GODOT:-}" ]]; then
+	for dir in /d/Steam /d/SteamLibrary "/c/Program Files (x86)/Steam"; do
+		GODOT="$dir/steamapps/common/Godot Engine/godot.windows.opt.tools.64.exe"
+		[[ ! -f "$GODOT" ]] || break
+	done
+fi
 EXE="build/WarBlast.exe"
 ARG="${1:-}"
 fail() { echo "ОШИБКА: $*" >&2; exit 1; }
+[[ -f "$GODOT" ]] || fail "не найден Godot, укажи путь в переменной GODOT"
 
 [[ -z "$ARG" || "$ARG" == "--build" || "$ARG" =~ ^v[0-9]+(\.[0-9]+)+$ ]] || fail "непонятный аргумент: $ARG"
 

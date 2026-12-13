@@ -32,11 +32,12 @@ func _ready() -> void:
 	add_child(_flash)
 	var q := MeshInstance3D.new()
 	q.mesh = Fx.flash_mesh()
+	q.material_override = Fx.flash_mat(0)
 	q.scale = Vector3.ONE * 0.7
 	_flash.add_child(q)
 	var l := OmniLight3D.new()
-	l.light_color = Color("ffd27a")
-	l.light_energy = 2.0
+	l.light_color = Fx.BOLT_COLOR[0]
+	l.light_energy = 1.2
 	l.omni_range = 5.0
 	_flash.add_child(l)
 	_flash.hide()
@@ -84,6 +85,7 @@ func setup_arms(team: int) -> void:
 ## Свой угол обзора и «близкая» глубина, чтобы ствол не втыкался в стены.
 func _as_view(mi: MeshInstance3D) -> void:
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.layers = DayLight.OWN
 	for s in mi.mesh.get_surface_count():
 		var m: StandardMaterial3D = mi.get_active_material(s).duplicate()
 		m.use_fov_override = true
@@ -109,7 +111,7 @@ func equip(id: String) -> void:
 	_left.visible = true
 	_tilt = Vector3(0.45, 0.35, 0.2) if id == "knife" else Vector3.ZERO
 	match int(Weapons.DB[id].slot):
-		Weapons.Slot.PRIMARY:
+		Weapons.Slot.PRIMARY, Weapons.Slot.HEAVY:
 			_rest = Vector3(0.185, -0.185, -0.34 - l * 0.22)
 			_right.position = Vector3(0, -0.07, l * 0.2)
 			_left.position = Vector3(-0.01, -0.05, -l * 0.2)
@@ -150,7 +152,7 @@ func kick(d: Dictionary) -> void:
 		return
 	_back = minf(_back + 0.035 + d.kick * 0.014, 0.12)
 	_rise = minf(_rise + 0.03 + d.kick * 0.03, 0.22)
-	_flash.position = _gun.position + _gun.basis.orthonormalized() * _muzzle
+	_flash.position = _muzzle_view()
 	_flash.rotation.z = randf() * TAU
 	_flash.show()
 	_flash_t = 0.04
@@ -200,4 +202,12 @@ func animate(delta: float, speed: float, bob: float) -> void:
 
 
 func muzzle_pos() -> Vector3:
-	return global_transform * (_gun.position + _gun.basis.orthonormalized() * _muzzle) if _gun else global_position
+	return global_transform * _muzzle_view() if _gun else global_position
+
+
+## Срез ствола в осях камеры. Оружие рисуется со своим углом обзора VIEW_FOV, поэтому
+## точка сдвигается туда, где ствол виден на экране.
+func _muzzle_view() -> Vector3:
+	var p := _gun.position + _gun.basis.orthonormalized() * _muzzle
+	var k := tan(deg_to_rad(actor.camera.fov * 0.5)) / tan(deg_to_rad(VIEW_FOV * 0.5))
+	return Vector3(p.x * k, p.y * k, p.z)

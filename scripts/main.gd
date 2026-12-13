@@ -30,7 +30,11 @@ func map_data(i: int) -> MapBase:
 
 func show_backdrop(i: int) -> void:
 	# Второй клик в том же кадре не должен вернуть фон поверх матча.
-	if _shown == i or game:
+	if game:
+		return
+	if map_data(i).time != Game.setup.time or map_data(i).weather != Game.setup.weather:
+		map_data(i).set_time(Game.setup.time)
+	if _shown == i:
 		return
 	if _shown >= 0:
 		remove_child(_maps[_shown])

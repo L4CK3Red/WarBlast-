@@ -24,6 +24,9 @@ func _ready() -> void:
 	view = ViewModel.new()
 	view.actor = self
 	camera.add_child(view)
+	# Свой щит ведём за камерой, чтобы он не дрожал, и делаем почти прозрачным.
+	panel.top_level = true
+	panel.set_clarity(0.22)
 
 
 func on_round_start() -> void:
@@ -31,6 +34,18 @@ func on_round_start() -> void:
 	camera.current = true
 	view.setup_arms(team)
 	view.equip(cur_id())
+
+
+func _make_torch() -> void:
+	torch = DayLight.beam(40.0, 32.0, 7.0, true)
+	torch.spot_angle_attenuation = 2.2  # мягкий край
+	torch.light_cull_mask = ~DayLight.OWN & 0xFFFFF
+	torch.shadow_caster_mask = ~DayLight.OWN & 0xFFFFF
+	torch.position = Vector3(0.1, -0.08, 0.0)
+	torch.hide()
+	camera.add_child(torch)
+	if game.map.lit > 0.9:
+		game.hud.hint.call_deferred("Темно. F — фонарик, но с ним тебя видно издалека")
 
 
 func controls_active() -> bool:
@@ -48,7 +63,18 @@ func _unhandled_input(e: InputEvent) -> void:
 		pitch = clampf(pitch - e.relative.y * k, -1.54, 1.54)
 		view.look(e.relative)
 		return
-	if e.is_action_pressed("reload"):
+	if tank:
+		if e.is_action_pressed("use"):
+			tank.leave()
+		return
+	if e.is_action_pressed("skill") and role >= 0:
+		if not use_skill() and not game.frozen():
+			Sfx.ui("deny")
+			game.hud.hint("%s: ещё %d с" % [Weapons.ROLES[role].skill, ceili(skill_at - game.now)])
+	elif e.is_action_pressed("torch") and torch and not e.ctrl_pressed:
+		torch.visible = not torch.visible
+		Sfx.ui("zoom")
+	elif e.is_action_pressed("reload"):
 		start_reload()
 	elif e.is_action_pressed("slot1"):
 		equip(Weapons.Slot.PRIMARY)
@@ -59,7 +85,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("slot4"):
 		equip(Weapons.Slot.GRENADE)
 	elif e.is_action_pressed("slot5"):
-		equip(Weapons.Slot.BOMB)
+		equip(Weapons.Slot.HEAVY if items.has(Weapons.Slot.HEAVY) else Weapons.Slot.BOMB)
 	elif e.is_action_pressed("quickswap"):
 		if not equip(last_slot):
 			equip_best()
@@ -76,10 +102,10 @@ func _unhandled_input(e: InputEvent) -> void:
 
 
 func _cycle(step: int) -> void:
-	var order := [Weapons.Slot.PRIMARY, Weapons.Slot.PISTOL, Weapons.Slot.KNIFE, Weapons.Slot.GRENADE, Weapons.Slot.BOMB]
+	var order := [Weapons.Slot.PRIMARY, Weapons.Slot.PISTOL, Weapons.Slot.KNIFE, Weapons.Slot.GRENADE, Weapons.Slot.BOMB, Weapons.Slot.HEAVY]
 	var i := order.find(slot)
-	for k in 5:
-		i = posmod(i + step, 5)
+	for k in order.size():
+		i = posmod(i + step, order.size())
 		if order[i] != slot and equip(order[i]):
 			return
 
@@ -123,7 +149,19 @@ func ground_item() -> Pickup:
 	return best
 
 
+## Свой танк рядом, в который можно сесть. Бот уступит место.
+func near_tank() -> Tank:
+	for t in game.tanks:
+		if t.open_for(self):
+			return t
+	return null
+
+
 func _swap_from_ground() -> void:
+	var t := near_tank()
+	if t:
+		t.enter(self)
+		return
 	if game.bomb.can_defuse(self) and team == Game.CT or (has_bomb and game.map.site_at(global_position) != ""):
 		return
 	var p := ground_item()
@@ -139,6 +177,9 @@ func _swap_from_ground() -> void:
 func tick(delta: float) -> void:
 	_prev_pos = global_position
 	_prev_eye = eye
+	if tank:
+		_drive()
+		return
 	if controls_active():
 		var v := Input.get_vector("left", "right", "forward", "back")
 		wish = (Basis(Vector3.UP, yaw) * Vector3(v.x, 0, v.y))
@@ -159,8 +200,47 @@ func tick(delta: float) -> void:
 		_land = clampf(-fell * 0.012, 0.0, 0.16)
 
 
+func _drive() -> void:
+	var on := controls_active() and not game.frozen()
+	tank.throttle = Input.get_axis("back", "forward") if on else 0.0
+	tank.steer = Input.get_axis("right", "left") if on else 0.0
+	tank.want_shell = on and Input.is_action_pressed("fire")
+	tank.want_mg = on and Input.is_action_pressed("aim")
+	# Пушка наводится туда, куда смотрит середина экрана
+	var from := camera.global_position
+	var dir := -Basis.from_euler(Vector3(pitch, yaw, 0)).z
+	var hit := game.ray_world(from, from + dir * 190.0, [tank.get_rid()])
+	var dist := 190.0 if hit.is_empty() else from.distance_to(hit.position)
+	for a in game.actors:
+		if a.alive and a.team != team:
+			var h := a.ray_hit(from, dir)
+			if not h.is_empty():
+				dist = minf(dist, h.dist)
+	tank.aim = from + dir * maxf(dist, 14.0)
+
+
+func on_tank() -> void:
+	_prev_pos = global_position
+	_land = 0.0
+	if tank:
+		game.hud.hint("WASD — ехать, ЛКМ — пушка, ПКМ — пулемёт, E — вылезти")
+
+
 func _process(delta: float) -> void:
 	if game == null or not alive:
+		return
+	if tank:
+		view.visible = false
+		var b := Basis.from_euler(Vector3(pitch, yaw, 0))
+		var pivot := tank.smooth() * Vector3(0, 2.9, 0)
+		var at := pivot + b * Vector3(0, 1.1, 8.0)
+		var wall := game.ray_world(pivot, at, [tank.get_rid()])
+		if not wall.is_empty():
+			at = wall.position.lerp(pivot, 0.08)
+		camera.global_position = at
+		camera.global_basis = b * Basis(Vector3.BACK, game.hud.shake_roll())
+		_fov = Game.opts.fov
+		camera.fov = _fov
 		return
 	var f := Engine.get_physics_interpolation_fraction()
 	var pos := _prev_pos.lerp(global_position, f)
@@ -178,9 +258,12 @@ func _process(delta: float) -> void:
 	camera.fov = _fov
 	view.visible = zoom == 0
 	view.animate(delta, sp, _bob)
+	panel.global_transform = Transform3D(Basis(Vector3.UP, yaw), pos + Vector3(0, SHIELD_LOW + _shield_base(), 0))
 
 
 func muzzle() -> Vector3:
+	if tank:
+		return tank.mg_pos()
 	return view.muzzle_pos() if zoom == 0 else camera.global_position - camera.global_basis.y * 0.12
 
 

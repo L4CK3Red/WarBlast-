@@ -14,6 +14,8 @@ var lower := 0.0   # 0 — готов к стрельбе, 1 — опущен (�
 var swing := 0.0   # удар ножом
 var base := Vector3(-0.2, 0.02, 0.8)
 
+var pose := {}     # итоговые позы костей: с них начинается падение тела
+
 var _b := {}
 
 
@@ -27,6 +29,15 @@ func _process_modification_with_delta(_delta: float) -> void:
 	var sk := get_skeleton()
 	if sk == null:
 		return
+	_aim(sk)
+	for k in Ragdoll.PARTS:
+		for i in 2:
+			var n: String = Ragdoll.PARTS[k][i]
+			if n != "":
+				pose[n] = sk.get_bone_global_pose(_bone(n))
+
+
+func _aim(sk: Skeleton3D) -> void:
 	var spine := _bone("Spine")
 	var g := sk.get_bone_global_pose(spine)
 	g.basis = Basis(Vector3.UP, -leg_yaw) * Basis(Vector3.RIGHT, -pitch * 0.45) * g.basis

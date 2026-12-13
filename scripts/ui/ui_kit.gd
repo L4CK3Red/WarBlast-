@@ -157,9 +157,11 @@ static func button(text: String, on_click: Callable, size := 18) -> Button:
 
 
 ## Ряд переключателей «один из». on_pick получает индекс.
-static func segments(names: Array, current: int, on_pick: Callable) -> HBoxContainer:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
+static func segments(names: Array, current: int, on_pick: Callable, columns := 0) -> GridContainer:
+	var row := GridContainer.new()
+	row.columns = columns if columns > 0 else names.size()
+	row.add_theme_constant_override("h_separation", 6)
+	row.add_theme_constant_override("v_separation", 6)
 	var g := ButtonGroup.new()
 	for i in names.size():
 		var b := Button.new()
