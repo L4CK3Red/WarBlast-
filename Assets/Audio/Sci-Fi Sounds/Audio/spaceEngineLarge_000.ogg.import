@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bt1atdl2cureu"
+path="res://.godot/imported/spaceEngineLarge_000.ogg-8281cbb5d8d2a9a21a897278c9b1bdd1.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Sci-Fi Sounds/Audio/spaceEngineLarge_000.ogg"
+dest_files=["res://.godot/imported/spaceEngineLarge_000.ogg-8281cbb5d8d2a9a21a897278c9b1bdd1.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

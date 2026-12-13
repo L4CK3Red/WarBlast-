@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cwugwx5tcbd50"
+path="res://.godot/imported/objectiveComplete.ogg-f1101a59f83e8245c40d30a23fa19ce1.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/objectiveComplete.ogg"
+dest_files=["res://.godot/imported/objectiveComplete.ogg-f1101a59f83e8245c40d30a23fa19ce1.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

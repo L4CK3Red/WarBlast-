@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c3sl1vrei1trf"
+path="res://.godot/imported/bookPlace1.ogg-389527c6aa6cef3c70c565833406b852.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/RPG Audio/Audio/bookPlace1.ogg"
+dest_files=["res://.godot/imported/bookPlace1.ogg-389527c6aa6cef3c70c565833406b852.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

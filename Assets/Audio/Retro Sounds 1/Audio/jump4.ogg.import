@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://camspg6fqluui"
+path="res://.godot/imported/jump4.ogg-801ed5b785ad3427f31e534d001a0dee.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Retro Sounds 1/Audio/jump4.ogg"
+dest_files=["res://.godot/imported/jump4.ogg-801ed5b785ad3427f31e534d001a0dee.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

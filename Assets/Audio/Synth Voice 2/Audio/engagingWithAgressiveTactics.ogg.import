@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d157w2hbi4tdn"
+path="res://.godot/imported/engagingWithAgressiveTactics.ogg-b5154c46ae4182301328e16d7cb5cdb1.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/engagingWithAgressiveTactics.ogg"
+dest_files=["res://.godot/imported/engagingWithAgressiveTactics.ogg-b5154c46ae4182301328e16d7cb5cdb1.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

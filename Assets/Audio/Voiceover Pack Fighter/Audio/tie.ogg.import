@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c42c63vlx2xsf"
+path="res://.godot/imported/tie.ogg-845fe3f4a9e41c56c2328c517f29e1ce.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack Fighter/Audio/tie.ogg"
+dest_files=["res://.godot/imported/tie.ogg-845fe3f4a9e41c56c2328c517f29e1ce.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

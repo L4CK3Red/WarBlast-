@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bdbr8qmtxgvo1"
+path="res://.godot/imported/congratulations.ogg-ad85d79c43b9a9ff59eed200eb06c56a.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack/Audio (Female)/congratulations.ogg"
+dest_files=["res://.godot/imported/congratulations.ogg-ad85d79c43b9a9ff59eed200eb06c56a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

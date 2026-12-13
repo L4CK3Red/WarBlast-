@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://2aayuvo0goty"
+path="res://.godot/imported/weNeedPower.ogg-7501c294179da64d233560ed8a1f26de.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/weNeedPower.ogg"
+dest_files=["res://.godot/imported/weNeedPower.ogg-7501c294179da64d233560ed8a1f26de.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

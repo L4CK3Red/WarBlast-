@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://douuanye04l0l"
+path="res://.godot/imported/laserSmall_000.ogg-da34d5019f6e20cbdc1e5455256a248d.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Sci-Fi Sounds/Audio/laserSmall_000.ogg"
+dest_files=["res://.godot/imported/laserSmall_000.ogg-da34d5019f6e20cbdc1e5455256a248d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

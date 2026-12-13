@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://djto1xc0fu0kb"
+path="res://.godot/imported/minimize_004.ogg-98c8047942b2e8fa147992f94f38ce15.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Interface Sounds/Audio/minimize_004.ogg"
+dest_files=["res://.godot/imported/minimize_004.ogg-98c8047942b2e8fa147992f94f38ce15.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

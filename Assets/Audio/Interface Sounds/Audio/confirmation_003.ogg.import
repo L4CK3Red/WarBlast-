@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://11kjk60hhq8e"
+path="res://.godot/imported/confirmation_003.ogg-e698661b8ec6d7cf7a6ce9d0b0ef9698.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Interface Sounds/Audio/confirmation_003.ogg"
+dest_files=["res://.godot/imported/confirmation_003.ogg-e698661b8ec6d7cf7a6ce9d0b0ef9698.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dl0nbps8tcrgs"
+path="res://.godot/imported/impactWood_medium_000.ogg-52cdbfd723f04910016610747e5d778f.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Impact Sounds/Audio/impactWood_medium_000.ogg"
+dest_files=["res://.godot/imported/impactWood_medium_000.ogg-52cdbfd723f04910016610747e5d778f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

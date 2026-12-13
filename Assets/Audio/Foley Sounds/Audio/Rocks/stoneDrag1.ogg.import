@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://754w87kwbhw4"
+path="res://.godot/imported/stoneDrag1.ogg-ccaabba9d2e08484059f2180c7c2581e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Foley Sounds/Audio/Rocks/stoneDrag1.ogg"
+dest_files=["res://.godot/imported/stoneDrag1.ogg-ccaabba9d2e08484059f2180c7c2581e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

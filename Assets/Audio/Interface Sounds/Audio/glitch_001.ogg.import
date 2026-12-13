@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c3itafgmq76d0"
+path="res://.godot/imported/glitch_001.ogg-35277f2952aaf61ca9cdbc8ee4b402ed.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Interface Sounds/Audio/glitch_001.ogg"
+dest_files=["res://.godot/imported/glitch_001.ogg-35277f2952aaf61ca9cdbc8ee4b402ed.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

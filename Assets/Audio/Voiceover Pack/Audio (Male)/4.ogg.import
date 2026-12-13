@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ba6mnx2pikbfy"
+path="res://.godot/imported/4.ogg-750efddba00e5aaadbf7cbe90ec988db.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack/Audio (Male)/4.ogg"
+dest_files=["res://.godot/imported/4.ogg-750efddba00e5aaadbf7cbe90ec988db.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

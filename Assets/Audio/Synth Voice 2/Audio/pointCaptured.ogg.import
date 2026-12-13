@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bpb4ycat44rdq"
+path="res://.godot/imported/pointCaptured.ogg-0c18ae3506a2fe88061f49fd5cad78ca.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/pointCaptured.ogg"
+dest_files=["res://.godot/imported/pointCaptured.ogg-0c18ae3506a2fe88061f49fd5cad78ca.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://1biw12sei4cd"
+path="res://.godot/imported/glass_005.ogg-70971d0f7a4caedbc72015f35e5f2297.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Interface Sounds/Audio/glass_005.ogg"
+dest_files=["res://.godot/imported/glass_005.ogg-70971d0f7a4caedbc72015f35e5f2297.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

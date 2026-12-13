@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d30rurql8jmpa"
+path="res://.godot/imported/woosh5.ogg-cf97ce4de5c4b58fa4e3bdcbc722deb3.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Foley Sounds/Audio/Woosh/woosh5.ogg"
+dest_files=["res://.godot/imported/woosh5.ogg-cf97ce4de5c4b58fa4e3bdcbc722deb3.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

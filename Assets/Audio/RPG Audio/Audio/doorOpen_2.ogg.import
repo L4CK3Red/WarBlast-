@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://clnoa8oi2734l"
+path="res://.godot/imported/doorOpen_2.ogg-7bd9222f0cafd413b6a77ed988fcebdc.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/RPG Audio/Audio/doorOpen_2.ogg"
+dest_files=["res://.godot/imported/doorOpen_2.ogg-7bd9222f0cafd413b6a77ed988fcebdc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

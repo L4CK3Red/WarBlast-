@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cmkrcotyr8lr6"
+path="res://.godot/imported/menu_continue.ogg-3e1d7f3f31d4de94491e5b4eee6fc725.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 1/Audio/menu_continue.ogg"
+dest_files=["res://.godot/imported/menu_continue.ogg-3e1d7f3f31d4de94491e5b4eee6fc725.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://td8dydsdory5"
+path="res://.godot/imported/pluck_001.ogg-7eb57470adae7299c5a98c570e2997e6.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Interface Sounds/Audio/pluck_001.ogg"
+dest_files=["res://.godot/imported/pluck_001.ogg-7eb57470adae7299c5a98c570e2997e6.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

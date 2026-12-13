@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d2x21mq32l0xy"
+path="res://.godot/imported/phaseJump4.ogg-e8d0ebd9ab055d98ce893ed80b0d7474.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Digital Audio/Audio/phaseJump4.ogg"
+dest_files=["res://.godot/imported/phaseJump4.ogg-e8d0ebd9ab055d98ce893ed80b0d7474.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

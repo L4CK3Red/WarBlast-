@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b75kovlsahp0f"
+path="res://.godot/imported/dice-grab-2.ogg-327285040f8978bc3b98703d69f6262c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Casino Audio/Audio/dice-grab-2.ogg"
+dest_files=["res://.godot/imported/dice-grab-2.ogg-327285040f8978bc3b98703d69f6262c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

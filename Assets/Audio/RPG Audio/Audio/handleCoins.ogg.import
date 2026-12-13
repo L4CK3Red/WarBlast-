@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://33r1w6k2t60p"
+path="res://.godot/imported/handleCoins.ogg-de0e853a7cf322e5197786d4563a5625.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/RPG Audio/Audio/handleCoins.ogg"
+dest_files=["res://.godot/imported/handleCoins.ogg-de0e853a7cf322e5197786d4563a5625.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

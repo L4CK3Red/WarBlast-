@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b7mwail3itj6q"
+path="res://.godot/imported/twoTone2.ogg-2a730e80a4837225ecb6472ee65849c6.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Digital Audio/Audio/twoTone2.ogg"
+dest_files=["res://.godot/imported/twoTone2.ogg-2a730e80a4837225ecb6472ee65849c6.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

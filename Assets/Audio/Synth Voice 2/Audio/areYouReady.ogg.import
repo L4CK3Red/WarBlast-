@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://6lgoxqmd6fgm"
+path="res://.godot/imported/areYouReady.ogg-9ddd8452cbc3a4b9e430a51fcf00c058.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/areYouReady.ogg"
+dest_files=["res://.godot/imported/areYouReady.ogg-9ddd8452cbc3a4b9e430a51fcf00c058.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bi7uov8ya3tmp"
+path="res://.godot/imported/drip4.ogg-f02d220bcc2dab79e8651e20383b9483.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Foley Sounds/Audio/Water/drip4.ogg"
+dest_files=["res://.godot/imported/drip4.ogg-f02d220bcc2dab79e8651e20383b9483.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

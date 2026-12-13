@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://doxd53iaten5r"
+path="res://.godot/imported/hurt3.ogg-850d66c9bece69870af5c2d1be0737f2.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Retro Sounds 2/Audio/hurt3.ogg"
+dest_files=["res://.godot/imported/hurt3.ogg-850d66c9bece69870af5c2d1be0737f2.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

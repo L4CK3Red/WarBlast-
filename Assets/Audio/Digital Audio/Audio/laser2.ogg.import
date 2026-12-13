@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cg8lvpwjm2i22"
+path="res://.godot/imported/laser2.ogg-f15475b9803366d923bbea8f2cafc33c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Digital Audio/Audio/laser2.ogg"
+dest_files=["res://.godot/imported/laser2.ogg-f15475b9803366d923bbea8f2cafc33c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

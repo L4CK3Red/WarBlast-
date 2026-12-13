@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c60dgg7p7gpbc"
+path="res://.godot/imported/phaserDown1.ogg-c6b8f88365785f8ca3c0c1b9dab5a20e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Digital Audio/Audio/phaserDown1.ogg"
+dest_files=["res://.godot/imported/phaserDown1.ogg-c6b8f88365785f8ca3c0c1b9dab5a20e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://brmci08kvgubk"
+path="res://.godot/imported/war_rpg.ogg-e2dc0daedda18b0f5e693edf1c02e509.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack/Audio (Male)/war_rpg.ogg"
+dest_files=["res://.godot/imported/war_rpg.ogg-e2dc0daedda18b0f5e693edf1c02e509.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

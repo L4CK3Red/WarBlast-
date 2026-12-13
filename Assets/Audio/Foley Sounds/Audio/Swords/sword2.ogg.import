@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d1qlvbuxd1en2"
+path="res://.godot/imported/sword2.ogg-a39c0f28677ebef8806b8bf3f6b87ad6.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Foley Sounds/Audio/Swords/sword2.ogg"
+dest_files=["res://.godot/imported/sword2.ogg-a39c0f28677ebef8806b8bf3f6b87ad6.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

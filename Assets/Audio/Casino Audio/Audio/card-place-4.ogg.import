@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://chaawelq6eej1"
+path="res://.godot/imported/card-place-4.ogg-516c8a1f70cd6b8164e9a96ddaae950f.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Casino Audio/Audio/card-place-4.ogg"
+dest_files=["res://.godot/imported/card-place-4.ogg-516c8a1f70cd6b8164e9a96ddaae950f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

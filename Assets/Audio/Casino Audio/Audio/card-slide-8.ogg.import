@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ddf27waff4130"
+path="res://.godot/imported/card-slide-8.ogg-7d09a155e833b7ba73b20edbb27b34f3.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Casino Audio/Audio/card-slide-8.ogg"
+dest_files=["res://.godot/imported/card-slide-8.ogg-7d09a155e833b7ba73b20edbb27b34f3.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

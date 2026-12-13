@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://drt5kip2oetii"
+path="res://.godot/imported/upgrade2.ogg-6fad7aecf7e0ea71e3495821f85916df.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Retro Sounds 2/Audio/upgrade2.ogg"
+dest_files=["res://.godot/imported/upgrade2.ogg-6fad7aecf7e0ea71e3495821f85916df.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

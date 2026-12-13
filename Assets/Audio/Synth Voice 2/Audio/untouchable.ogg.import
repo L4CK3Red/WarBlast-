@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dehp2tpsex5bc"
+path="res://.godot/imported/untouchable.ogg-03ebdf0a2a14e684bee95600c6cadb0d.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/untouchable.ogg"
+dest_files=["res://.godot/imported/untouchable.ogg-03ebdf0a2a14e684bee95600c6cadb0d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bxrft6qifcvbn"
+path="res://.godot/imported/tieBreaker.ogg-d78bd2b5cc49a9617cd1b8f84a08dcef.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/tieBreaker.ogg"
+dest_files=["res://.godot/imported/tieBreaker.ogg-d78bd2b5cc49a9617cd1b8f84a08dcef.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

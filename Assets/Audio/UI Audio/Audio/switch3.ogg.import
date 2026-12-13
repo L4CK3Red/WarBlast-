@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://biraptt5u8h5s"
+path="res://.godot/imported/switch3.ogg-ebb64fcf58d548a4d32483879e1dd991.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/UI Audio/Audio/switch3.ogg"
+dest_files=["res://.godot/imported/switch3.ogg-ebb64fcf58d548a4d32483879e1dd991.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

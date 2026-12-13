@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://jplfgsoigesy"
+path="res://.godot/imported/Infinite Descent.ogg-e303ca60b66ba0e879341e3bd843552b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Music Loops/Loops/Infinite Descent.ogg"
+dest_files=["res://.godot/imported/Infinite Descent.ogg-e303ca60b66ba0e879341e3bd843552b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

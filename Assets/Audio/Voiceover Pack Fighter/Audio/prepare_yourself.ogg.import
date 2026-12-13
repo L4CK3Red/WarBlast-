@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b24bxc7bj0osa"
+path="res://.godot/imported/prepare_yourself.ogg-d62b5bc032f852a6705452e903b389a9.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack Fighter/Audio/prepare_yourself.ogg"
+dest_files=["res://.godot/imported/prepare_yourself.ogg-d62b5bc032f852a6705452e903b389a9.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

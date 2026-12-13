@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dfi8rojwqaogl"
+path="res://.godot/imported/slime_000.ogg-a9a41b7600b3b18e4725ced0018e0bcd.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Sci-Fi Sounds/Audio/slime_000.ogg"
+dest_files=["res://.godot/imported/slime_000.ogg-a9a41b7600b3b18e4725ced0018e0bcd.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

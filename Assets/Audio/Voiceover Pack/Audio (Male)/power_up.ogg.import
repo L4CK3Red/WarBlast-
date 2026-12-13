@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://74m06ihryp2v"
+path="res://.godot/imported/power_up.ogg-ac32f95bb66b2a3ad2d52f3ea7ba35de.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack/Audio (Male)/power_up.ogg"
+dest_files=["res://.godot/imported/power_up.ogg-ac32f95bb66b2a3ad2d52f3ea7ba35de.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

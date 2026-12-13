@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://tixmcv0rrdg3"
+path="res://.godot/imported/battleMode.ogg-d11f15b6567323042690a97d3c0d106f.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/battleMode.ogg"
+dest_files=["res://.godot/imported/battleMode.ogg-d11f15b6567323042690a97d3c0d106f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

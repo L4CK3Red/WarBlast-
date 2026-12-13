@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c8t4rrrhu2wpg"
+path="res://.godot/imported/coin4.ogg-8ccef7a54970db4d63fe56b1524e3b05.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Retro Sounds 2/Audio/coin4.ogg"
+dest_files=["res://.godot/imported/coin4.ogg-8ccef7a54970db4d63fe56b1524e3b05.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

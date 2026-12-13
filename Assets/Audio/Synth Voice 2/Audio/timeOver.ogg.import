@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cneq0fpj6wgib"
+path="res://.godot/imported/timeOver.ogg-11db8a35b35045beb75319ddd03dd762.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/timeOver.ogg"
+dest_files=["res://.godot/imported/timeOver.ogg-11db8a35b35045beb75319ddd03dd762.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

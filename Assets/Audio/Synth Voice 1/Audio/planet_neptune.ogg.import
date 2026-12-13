@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bllijglb0nl2t"
+path="res://.godot/imported/planet_neptune.ogg-682d69a95a50f3513b409b772703debd.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 1/Audio/planet_neptune.ogg"
+dest_files=["res://.godot/imported/planet_neptune.ogg-682d69a95a50f3513b409b772703debd.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://kf8k2w3dqdga"
+path="res://.godot/imported/powerUp.ogg-efe6983f8ad231cae586ed5556c3b610.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/powerUp.ogg"
+dest_files=["res://.godot/imported/powerUp.ogg-efe6983f8ad231cae586ed5556c3b610.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

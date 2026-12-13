@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cn1ymmaoq1hp8"
+path="res://.godot/imported/level_up.ogg-10bc507f9e98030a57c0f01c34b48d57.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 1/Audio/level_up.ogg"
+dest_files=["res://.godot/imported/level_up.ogg-10bc507f9e98030a57c0f01c34b48d57.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

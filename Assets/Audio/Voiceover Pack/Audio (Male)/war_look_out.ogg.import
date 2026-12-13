@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://vl8pyejg30oc"
+path="res://.godot/imported/war_look_out.ogg-4f4745f0ac89252a87a7169d912a89d5.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack/Audio (Male)/war_look_out.ogg"
+dest_files=["res://.godot/imported/war_look_out.ogg-4f4745f0ac89252a87a7169d912a89d5.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

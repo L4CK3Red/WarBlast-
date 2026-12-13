@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ctavsum3inmof"
+path="res://.godot/imported/Serious ident.ogg-51d52cf0f1ac71c735f91310f0d6dfdc.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Music Loops/Idents/Serious ident.ogg"
+dest_files=["res://.godot/imported/Serious ident.ogg-51d52cf0f1ac71c735f91310f0d6dfdc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

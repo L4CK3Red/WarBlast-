@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b8a7lc4jurnwm"
+path="res://.godot/imported/rumble3.ogg-fe957549816a0e524da92f734cec579c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Retro Sounds 1/Audio/rumble3.ogg"
+dest_files=["res://.godot/imported/rumble3.ogg-fe957549816a0e524da92f734cec579c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

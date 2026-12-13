@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bmdj8iktyxpbh"
+path="res://.godot/imported/chips-collide-4.ogg-3b373e16c4bb40183f87f66f070800c2.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Casino Audio/Audio/chips-collide-4.ogg"
+dest_files=["res://.godot/imported/chips-collide-4.ogg-3b373e16c4bb40183f87f66f070800c2.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

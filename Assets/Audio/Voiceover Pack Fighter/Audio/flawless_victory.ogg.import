@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://xq51yfxwvw07"
+path="res://.godot/imported/flawless_victory.ogg-4abb1a273c3c4bb826c51c91f8824542.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack Fighter/Audio/flawless_victory.ogg"
+dest_files=["res://.godot/imported/flawless_victory.ogg-4abb1a273c3c4bb826c51c91f8824542.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

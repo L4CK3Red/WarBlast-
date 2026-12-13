@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://brxyln1pv2ufv"
+path="res://.godot/imported/knifeSlice2.ogg-6567dbe48d6a5788c8678bd2af540bc3.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/RPG Audio/Audio/knifeSlice2.ogg"
+dest_files=["res://.godot/imported/knifeSlice2.ogg-6567dbe48d6a5788c8678bd2af540bc3.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

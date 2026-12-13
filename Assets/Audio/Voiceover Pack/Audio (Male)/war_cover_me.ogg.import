@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c2obqp1h6y5u1"
+path="res://.godot/imported/war_cover_me.ogg-22b696388b6884ebb02d85800aedfe48.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack/Audio (Male)/war_cover_me.ogg"
+dest_files=["res://.godot/imported/war_cover_me.ogg-22b696388b6884ebb02d85800aedfe48.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

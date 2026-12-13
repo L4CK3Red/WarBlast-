@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b1a33eku27h62"
+path="res://.godot/imported/Sad Town.ogg-27b78a9ec08ab841e2a69b473059a060.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Music Loops/Loops/Sad Town.ogg"
+dest_files=["res://.godot/imported/Sad Town.ogg-27b78a9ec08ab841e2a69b473059a060.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

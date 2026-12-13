@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ei30ta1ffsqm"
+path="res://.godot/imported/swordMetal7.ogg-8b2591f798e2ae3816a00fe1a72ebd8d.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Foley Sounds/Audio/Swords/swordMetal7.ogg"
+dest_files=["res://.godot/imported/swordMetal7.ogg-8b2591f798e2ae3816a00fe1a72ebd8d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

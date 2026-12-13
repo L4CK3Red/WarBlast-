@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dn6shcvr6wxji"
+path="res://.godot/imported/die-throw-2.ogg-e91cacfded7df7a527eb5eb0b9de4191.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Casino Audio/Audio/die-throw-2.ogg"
+dest_files=["res://.godot/imported/die-throw-2.ogg-e91cacfded7df7a527eb5eb0b9de4191.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bjxs1gwadfbl1"
+path="res://.godot/imported/Country ident.ogg-8f1173c0f945ef7ba295a8c7b4e37742.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Music Loops/Idents/Country ident.ogg"
+dest_files=["res://.godot/imported/Country ident.ogg-8f1173c0f945ef7ba295a8c7b4e37742.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

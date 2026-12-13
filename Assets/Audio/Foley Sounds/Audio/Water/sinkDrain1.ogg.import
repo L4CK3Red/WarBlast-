@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cygss81gp5xbc"
+path="res://.godot/imported/sinkDrain1.ogg-0b835637ec72517b7c202d854682aa8b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Foley Sounds/Audio/Water/sinkDrain1.ogg"
+dest_files=["res://.godot/imported/sinkDrain1.ogg-0b835637ec72517b7c202d854682aa8b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

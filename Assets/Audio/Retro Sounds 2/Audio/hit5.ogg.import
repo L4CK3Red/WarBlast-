@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c3j8h1gsyadhl"
+path="res://.godot/imported/hit5.ogg-47e4b584f07fe7c36487491f561798f4.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Retro Sounds 2/Audio/hit5.ogg"
+dest_files=["res://.godot/imported/hit5.ogg-47e4b584f07fe7c36487491f561798f4.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://eylut8xm47y5"
+path="res://.godot/imported/sniper.ogg-4d98b19516727a898bc0423ab7ea380d.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/sniper.ogg"
+dest_files=["res://.godot/imported/sniper.ogg-4d98b19516727a898bc0423ab7ea380d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

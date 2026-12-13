@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cqvbimethvwai"
+path="res://.godot/imported/war_fire_in_the_hole.ogg-59755171f1c03c8ca8253f689e97955a.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack/Audio (Male)/war_fire_in_the_hole.ogg"
+dest_files=["res://.godot/imported/war_fire_in_the_hole.ogg-59755171f1c03c8ca8253f689e97955a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

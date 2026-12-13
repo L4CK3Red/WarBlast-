@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cx7il7s4rkjhj"
+path="res://.godot/imported/highscore.ogg-27d62e38049eb674857c407babc474ee.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/highscore.ogg"
+dest_files=["res://.godot/imported/highscore.ogg-27d62e38049eb674857c407babc474ee.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

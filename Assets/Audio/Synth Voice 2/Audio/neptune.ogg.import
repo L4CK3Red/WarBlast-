@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://rolyfvtdaso7"
+path="res://.godot/imported/neptune.ogg-3249fedb77e16f5fa82613386b482e4c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/neptune.ogg"
+dest_files=["res://.godot/imported/neptune.ogg-3249fedb77e16f5fa82613386b482e4c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

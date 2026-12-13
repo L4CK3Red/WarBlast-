@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://lhey5lc1sxos"
+path="res://.godot/imported/mouseclick1.ogg-009adbbbec99cf86c0c9bbb4b0840e10.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/UI Audio/Audio/mouseclick1.ogg"
+dest_files=["res://.godot/imported/mouseclick1.ogg-009adbbbec99cf86c0c9bbb4b0840e10.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

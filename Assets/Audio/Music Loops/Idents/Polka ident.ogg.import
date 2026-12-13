@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cqwla20mv7h4x"
+path="res://.godot/imported/Polka ident.ogg-d64165fa2c94df30939af4b22bd18c35.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Music Loops/Idents/Polka ident.ogg"
+dest_files=["res://.godot/imported/Polka ident.ogg-d64165fa2c94df30939af4b22bd18c35.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

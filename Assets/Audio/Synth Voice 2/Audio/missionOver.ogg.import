@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dkqf0yuru3d3b"
+path="res://.godot/imported/missionOver.ogg-1854d2dd0bad8346cf0b6b92f04dd49e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/missionOver.ogg"
+dest_files=["res://.godot/imported/missionOver.ogg-1854d2dd0bad8346cf0b6b92f04dd49e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

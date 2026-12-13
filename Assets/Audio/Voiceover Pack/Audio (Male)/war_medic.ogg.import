@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cjdtvfpjuswst"
+path="res://.godot/imported/war_medic.ogg-8f4ac9d5a3b29093e24d35d2438ef4aa.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack/Audio (Male)/war_medic.ogg"
+dest_files=["res://.godot/imported/war_medic.ogg-8f4ac9d5a3b29093e24d35d2438ef4aa.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

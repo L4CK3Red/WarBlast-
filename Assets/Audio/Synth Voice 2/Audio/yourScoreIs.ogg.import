@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cqw5c3o2wl6y2"
+path="res://.godot/imported/yourScoreIs.ogg-229919bc67af89ec2d82af4d0bf5d1e7.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/yourScoreIs.ogg"
+dest_files=["res://.godot/imported/yourScoreIs.ogg-229919bc67af89ec2d82af4d0bf5d1e7.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dhf1338d64etd"
+path="res://.godot/imported/thrusterFire_003.ogg-fcfd15b60a953b12415c3fdf6cddc5ba.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Sci-Fi Sounds/Audio/thrusterFire_003.ogg"
+dest_files=["res://.godot/imported/thrusterFire_003.ogg-fcfd15b60a953b12415c3fdf6cddc5ba.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dfdtybm7qi4d7"
+path="res://.godot/imported/stoneHit3.ogg-9b7e9366ca13a0143ac74226b6063b0a.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Foley Sounds/Audio/Rocks/stoneHit3.ogg"
+dest_files=["res://.godot/imported/stoneHit3.ogg-9b7e9366ca13a0143ac74226b6063b0a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dtikaf04i6ymh"
+path="res://.godot/imported/quote3.ogg-eeb60b7e21d1f141cca5fe445b1d8fd2.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 1/Audio/quote3.ogg"
+dest_files=["res://.godot/imported/quote3.ogg-eeb60b7e21d1f141cca5fe445b1d8fd2.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

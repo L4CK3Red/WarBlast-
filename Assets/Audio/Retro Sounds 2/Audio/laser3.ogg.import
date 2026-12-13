@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://crnwwc057w0wa"
+path="res://.godot/imported/laser3.ogg-fb42942ed2f2a8801df53895c4af56e4.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Retro Sounds 2/Audio/laser3.ogg"
+dest_files=["res://.godot/imported/laser3.ogg-fb42942ed2f2a8801df53895c4af56e4.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b626a517vu4lu"
+path="res://.godot/imported/goGoGo.ogg-0e4e6efde63b17b28064d7e77c1eba59.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/goGoGo.ogg"
+dest_files=["res://.godot/imported/goGoGo.ogg-0e4e6efde63b17b28064d7e77c1eba59.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

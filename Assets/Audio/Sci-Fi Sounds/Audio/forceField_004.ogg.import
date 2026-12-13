@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://qxmwlf6tnvnh"
+path="res://.godot/imported/forceField_004.ogg-ae15d1b95fb391dac11d6c686c2f579a.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Sci-Fi Sounds/Audio/forceField_004.ogg"
+dest_files=["res://.godot/imported/forceField_004.ogg-ae15d1b95fb391dac11d6c686c2f579a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

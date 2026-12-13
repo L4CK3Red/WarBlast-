@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c3hccvk5m10kc"
+path="res://.godot/imported/menu_credits.ogg-4cbf58b9d3fd5661edd7475cbe8260d7.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 1/Audio/menu_credits.ogg"
+dest_files=["res://.godot/imported/menu_credits.ogg-4cbf58b9d3fd5661edd7475cbe8260d7.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

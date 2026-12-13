@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dr2fshsakhss6"
+path="res://.godot/imported/jingles-pizzicato_16.ogg-3ee5efde9fb7c072a1c71e8c737e9f3c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Music Jingles/Audio (Pizzicato)/jingles-pizzicato_16.ogg"
+dest_files=["res://.godot/imported/jingles-pizzicato_16.ogg-3ee5efde9fb7c072a1c71e8c737e9f3c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

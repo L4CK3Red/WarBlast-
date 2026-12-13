@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://55p07ikg1jm3"
+path="res://.godot/imported/platesHit1.ogg-6108f71f19e724a0a930ad50f743ca9f.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Foley Sounds/Audio/Plating/platesHit1.ogg"
+dest_files=["res://.godot/imported/platesHit1.ogg-6108f71f19e724a0a930ad50f743ca9f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

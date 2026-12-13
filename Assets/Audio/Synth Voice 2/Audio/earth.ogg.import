@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cx0uqhvl64cjv"
+path="res://.godot/imported/earth.ogg-62e9c3506c8ad8d92cf429c06fa8e7d6.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/earth.ogg"
+dest_files=["res://.godot/imported/earth.ogg-62e9c3506c8ad8d92cf429c06fa8e7d6.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

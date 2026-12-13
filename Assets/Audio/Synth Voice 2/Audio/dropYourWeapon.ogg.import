@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cr7wikpfq8x4x"
+path="res://.godot/imported/dropYourWeapon.ogg-027202c4c1c3d80acc0df107508fcdab.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/dropYourWeapon.ogg"
+dest_files=["res://.godot/imported/dropYourWeapon.ogg-027202c4c1c3d80acc0df107508fcdab.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

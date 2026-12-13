@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://85v0cwm7miuc"
+path="res://.godot/imported/you_lose.ogg-1abb9997adfa624dba1038df068c2735.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack Fighter/Audio/you_lose.ogg"
+dest_files=["res://.godot/imported/you_lose.ogg-1abb9997adfa624dba1038df068c2735.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

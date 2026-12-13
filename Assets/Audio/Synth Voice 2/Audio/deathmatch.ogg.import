@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bo0ey82f4modt"
+path="res://.godot/imported/deathmatch.ogg-8ddb990b68801a18975207bccf262462.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/deathmatch.ogg"
+dest_files=["res://.godot/imported/deathmatch.ogg-8ddb990b68801a18975207bccf262462.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

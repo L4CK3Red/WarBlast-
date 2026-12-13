@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dahmpgqvi2b8h"
+path="res://.godot/imported/powerLost.ogg-e578f505c35b72e3c1057a1af1076908.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/powerLost.ogg"
+dest_files=["res://.godot/imported/powerLost.ogg-e578f505c35b72e3c1057a1af1076908.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d38j53wpmufws"
+path="res://.godot/imported/fantastic.ogg-f26a78ba3802bf314b1a4b1e62afb8bc.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/fantastic.ogg"
+dest_files=["res://.godot/imported/fantastic.ogg-f26a78ba3802bf314b1a4b1e62afb8bc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

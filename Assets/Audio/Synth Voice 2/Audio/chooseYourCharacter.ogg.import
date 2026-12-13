@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b6y7xbat3e2wo"
+path="res://.godot/imported/chooseYourCharacter.ogg-8c94a25351ff027e11c2da7d24c6570d.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/chooseYourCharacter.ogg"
+dest_files=["res://.godot/imported/chooseYourCharacter.ogg-8c94a25351ff027e11c2da7d24c6570d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dl5dwpqgtbnnm"
+path="res://.godot/imported/powerUp8.ogg-847b892043b79379e4e2cd0c2c0a1d3e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Digital Audio/Audio/powerUp8.ogg"
+dest_files=["res://.godot/imported/powerUp8.ogg-847b892043b79379e4e2cd0c2c0a1d3e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cppjd8c2v2we0"
+path="res://.godot/imported/planet_mars.ogg-6950c281fce2dc25ef1468c4da7edd8f.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 1/Audio/planet_mars.ogg"
+dest_files=["res://.godot/imported/planet_mars.ogg-6950c281fce2dc25ef1468c4da7edd8f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

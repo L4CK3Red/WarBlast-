@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ctso8b71tk8wu"
+path="res://.godot/imported/hitHelmet5.ogg-fac304c2d3e1fd398debbeab8b7a52eb.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Foley Sounds/Audio/Swords/hitHelmet5.ogg"
+dest_files=["res://.godot/imported/hitHelmet5.ogg-fac304c2d3e1fd398debbeab8b7a52eb.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

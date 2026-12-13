@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cpm2bltdi58hq"
+path="res://.godot/imported/killHim.ogg-183570b2422b3bb931e08a9f4a7f4aa5.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/killHim.ogg"
+dest_files=["res://.godot/imported/killHim.ogg-183570b2422b3bb931e08a9f4a7f4aa5.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

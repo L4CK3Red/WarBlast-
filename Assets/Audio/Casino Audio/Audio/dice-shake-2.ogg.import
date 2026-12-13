@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dik0aqn1rxvmw"
+path="res://.godot/imported/dice-shake-2.ogg-0f9008f0ade7722bb914c21bbf298d70.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Casino Audio/Audio/dice-shake-2.ogg"
+dest_files=["res://.godot/imported/dice-shake-2.ogg-0f9008f0ade7722bb914c21bbf298d70.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

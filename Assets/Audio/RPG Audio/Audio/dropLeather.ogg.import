@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://vudaawf7nh8r"
+path="res://.godot/imported/dropLeather.ogg-c6b51dfae61d34f8984e891115206f51.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/RPG Audio/Audio/dropLeather.ogg"
+dest_files=["res://.godot/imported/dropLeather.ogg-c6b51dfae61d34f8984e891115206f51.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

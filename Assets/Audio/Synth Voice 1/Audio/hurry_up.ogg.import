@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cqskk1xsqq48u"
+path="res://.godot/imported/hurry_up.ogg-ebbc8003da67c6b931a25c5718b5e11b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 1/Audio/hurry_up.ogg"
+dest_files=["res://.godot/imported/hurry_up.ogg-ebbc8003da67c6b931a25c5718b5e11b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

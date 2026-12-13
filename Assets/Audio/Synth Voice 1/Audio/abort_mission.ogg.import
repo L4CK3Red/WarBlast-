@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cifbvwuuo4m3e"
+path="res://.godot/imported/abort_mission.ogg-0a79489c4c96e9dc127eaf32eeb5578c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 1/Audio/abort_mission.ogg"
+dest_files=["res://.godot/imported/abort_mission.ogg-0a79489c4c96e9dc127eaf32eeb5578c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

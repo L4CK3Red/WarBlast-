@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dbd1u64ehaiv3"
+path="res://.godot/imported/footstep03.ogg-0ae3fdd2a8b3e7c8f16a7d8b40470e5c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/RPG Audio/Audio/footstep03.ogg"
+dest_files=["res://.godot/imported/footstep03.ogg-0ae3fdd2a8b3e7c8f16a7d8b40470e5c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

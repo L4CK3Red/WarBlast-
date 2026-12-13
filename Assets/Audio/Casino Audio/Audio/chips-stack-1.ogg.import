@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ckc7ifrhk1r8o"
+path="res://.godot/imported/chips-stack-1.ogg-bb8829168dc0d8854987e7be6c060d19.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Casino Audio/Audio/chips-stack-1.ogg"
+dest_files=["res://.godot/imported/chips-stack-1.ogg-bb8829168dc0d8854987e7be6c060d19.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

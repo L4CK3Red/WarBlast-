@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dti1322lv3p72"
+path="res://.godot/imported/spaceTrash1.ogg-01a137c529ed42ab416fa15b31e1cdcf.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Digital Audio/Audio/spaceTrash1.ogg"
+dest_files=["res://.godot/imported/spaceTrash1.ogg-01a137c529ed42ab416fa15b31e1cdcf.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

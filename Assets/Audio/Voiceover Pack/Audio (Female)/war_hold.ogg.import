@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bqpelpmux5p6h"
+path="res://.godot/imported/war_hold.ogg-5b3d8c00d0aeb2e27cf4a875292c0309.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack/Audio (Female)/war_hold.ogg"
+dest_files=["res://.godot/imported/war_hold.ogg-5b3d8c00d0aeb2e27cf4a875292c0309.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

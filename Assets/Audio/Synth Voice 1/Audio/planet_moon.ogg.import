@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://5vs6rlh4dj2p"
+path="res://.godot/imported/planet_moon.ogg-ad995d643b9a072bbf1ade072fd82646.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 1/Audio/planet_moon.ogg"
+dest_files=["res://.godot/imported/planet_moon.ogg-ad995d643b9a072bbf1ade072fd82646.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

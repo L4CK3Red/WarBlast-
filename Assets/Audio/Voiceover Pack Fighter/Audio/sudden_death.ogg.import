@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c2jujml6lcab5"
+path="res://.godot/imported/sudden_death.ogg-cf11802beb90bc81a7723d9d8eb098fd.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack Fighter/Audio/sudden_death.ogg"
+dest_files=["res://.godot/imported/sudden_death.ogg-cf11802beb90bc81a7723d9d8eb098fd.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://e5e38o2ipgq8"
+path="res://.godot/imported/10.ogg-99df990f414679f4045e3b7e026898fc.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack/Audio (Female)/10.ogg"
+dest_files=["res://.godot/imported/10.ogg-99df990f414679f4045e3b7e026898fc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

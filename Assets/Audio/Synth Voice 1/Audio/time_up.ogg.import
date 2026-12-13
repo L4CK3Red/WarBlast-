@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bmn5cw3bvc5c5"
+path="res://.godot/imported/time_up.ogg-608ebbd882215819621f54191f60d5e0.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 1/Audio/time_up.ogg"
+dest_files=["res://.godot/imported/time_up.ogg-608ebbd882215819621f54191f60d5e0.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dcyi6e8h51ukn"
+path="res://.godot/imported/pepSound5.ogg-a38140ca459e33ef2b706d66daf66efb.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Digital Audio/Audio/pepSound5.ogg"
+dest_files=["res://.godot/imported/pepSound5.ogg-a38140ca459e33ef2b706d66daf66efb.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

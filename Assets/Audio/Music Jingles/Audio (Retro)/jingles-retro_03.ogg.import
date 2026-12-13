@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cu8142o5lj7he"
+path="res://.godot/imported/jingles-retro_03.ogg-825ae9670c314e6157a25fb69582f171.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Music Jingles/Audio (Retro)/jingles-retro_03.ogg"
+dest_files=["res://.godot/imported/jingles-retro_03.ogg-825ae9670c314e6157a25fb69582f171.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

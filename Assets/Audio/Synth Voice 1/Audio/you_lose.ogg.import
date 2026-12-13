@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bblmllewhbxy4"
+path="res://.godot/imported/you_lose.ogg-70c806eb369d88102ba538114ff5a91e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 1/Audio/you_lose.ogg"
+dest_files=["res://.godot/imported/you_lose.ogg-70c806eb369d88102ba538114ff5a91e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

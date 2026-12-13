@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ca15ddb8kpsc0"
+path="res://.godot/imported/lose7.ogg-a820541c298ad7e7fe83d9cc28efbf0b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Retro Sounds 1/Audio/lose7.ogg"
+dest_files=["res://.godot/imported/lose7.ogg-a820541c298ad7e7fe83d9cc28efbf0b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://p1nr1ibgjmkq"
+path="res://.godot/imported/setDown2.ogg-2491efaf3df0c649072e97ab5fe60243.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Foley Sounds/Audio/Helmet/setDown2.ogg"
+dest_files=["res://.godot/imported/setDown2.ogg-2491efaf3df0c649072e97ab5fe60243.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://fgkipwxb7v7f"
+path="res://.godot/imported/versus.ogg-6b25a402f0fa780681dd4d4eebc5be5b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/versus.ogg"
+dest_files=["res://.godot/imported/versus.ogg-6b25a402f0fa780681dd4d4eebc5be5b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

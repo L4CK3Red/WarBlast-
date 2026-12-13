@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d1tfnql7vil6p"
+path="res://.godot/imported/Retro Polka.ogg-f0ef146e4772ea42368d74b8801c5dcf.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Music Loops/Retro/Retro Polka.ogg"
+dest_files=["res://.godot/imported/Retro Polka.ogg-f0ef146e4772ea42368d74b8801c5dcf.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

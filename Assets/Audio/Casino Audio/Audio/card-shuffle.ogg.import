@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://lr57qunipndi"
+path="res://.godot/imported/card-shuffle.ogg-74ad89ff46dc77fd88b299ba28b54a4d.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Casino Audio/Audio/card-shuffle.ogg"
+dest_files=["res://.godot/imported/card-shuffle.ogg-74ad89ff46dc77fd88b299ba28b54a4d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

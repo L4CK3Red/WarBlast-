@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d230cnhjil6mn"
+path="res://.godot/imported/defendYourPosition.ogg-ca35f2baf865b378b1686a99d87e1d77.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/defendYourPosition.ogg"
+dest_files=["res://.godot/imported/defendYourPosition.ogg-ca35f2baf865b378b1686a99d87e1d77.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

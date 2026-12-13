@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bes1faadqybom"
+path="res://.godot/imported/cards-pack-open-2.ogg-e9d3a547f6b8c250ee25fd77db1f635f.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Casino Audio/Audio/cards-pack-open-2.ogg"
+dest_files=["res://.godot/imported/cards-pack-open-2.ogg-e9d3a547f6b8c250ee25fd77db1f635f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

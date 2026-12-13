@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b8b331fhrj74y"
+path="res://.godot/imported/tie_breaker.ogg-37594fd7d142ad5b41611a8d189f4ccc.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack Fighter/Audio/tie_breaker.ogg"
+dest_files=["res://.godot/imported/tie_breaker.ogg-37594fd7d142ad5b41611a8d189f4ccc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

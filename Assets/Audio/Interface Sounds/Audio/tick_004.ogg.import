@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cieb7v6akvua4"
+path="res://.godot/imported/tick_004.ogg-af20a8b5470b70e766d3a6a70577d05b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Interface Sounds/Audio/tick_004.ogg"
+dest_files=["res://.godot/imported/tick_004.ogg-af20a8b5470b70e766d3a6a70577d05b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

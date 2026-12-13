@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ctf2wgav5nedo"
+path="res://.godot/imported/direction_backward.ogg-b070afa0c31321dcd25aca30fa47f8ed.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 1/Audio/direction_backward.ogg"
+dest_files=["res://.godot/imported/direction_backward.ogg-b070afa0c31321dcd25aca30fa47f8ed.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

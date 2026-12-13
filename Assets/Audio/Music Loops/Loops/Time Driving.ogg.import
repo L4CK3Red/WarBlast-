@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bxi2t3j0xmk2n"
+path="res://.godot/imported/Time Driving.ogg-c0f14d59b1f84db84dffbecbbe5f8aa5.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Music Loops/Loops/Time Driving.ogg"
+dest_files=["res://.godot/imported/Time Driving.ogg-c0f14d59b1f84db84dffbecbbe5f8aa5.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

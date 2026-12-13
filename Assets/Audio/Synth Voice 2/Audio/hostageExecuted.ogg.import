@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dgm6k4qrgcjhy"
+path="res://.godot/imported/hostageExecuted.ogg-76f5b3e79824b35c075fb3eae88219fd.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/hostageExecuted.ogg"
+dest_files=["res://.godot/imported/hostageExecuted.ogg-76f5b3e79824b35c075fb3eae88219fd.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

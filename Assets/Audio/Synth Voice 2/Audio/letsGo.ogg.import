@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c1qfmaf0y1fjn"
+path="res://.godot/imported/letsGo.ogg-25e10636bb00275277a3dbb9603ed6b8.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/letsGo.ogg"
+dest_files=["res://.godot/imported/letsGo.ogg-25e10636bb00275277a3dbb9603ed6b8.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

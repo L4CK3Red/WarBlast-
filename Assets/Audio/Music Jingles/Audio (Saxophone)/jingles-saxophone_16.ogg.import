@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c53a40awvcdv7"
+path="res://.godot/imported/jingles-saxophone_16.ogg-e1e4e87d93f3579d991855597c0f18fd.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Music Jingles/Audio (Saxophone)/jingles-saxophone_16.ogg"
+dest_files=["res://.godot/imported/jingles-saxophone_16.ogg-e1e4e87d93f3579d991855597c0f18fd.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

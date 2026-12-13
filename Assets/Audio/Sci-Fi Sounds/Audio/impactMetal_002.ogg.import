@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bjx05lgg2psvm"
+path="res://.godot/imported/impactMetal_002.ogg-050eee9cf67b1dce03673d34eec9a7cd.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Sci-Fi Sounds/Audio/impactMetal_002.ogg"
+dest_files=["res://.godot/imported/impactMetal_002.ogg-050eee9cf67b1dce03673d34eec9a7cd.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

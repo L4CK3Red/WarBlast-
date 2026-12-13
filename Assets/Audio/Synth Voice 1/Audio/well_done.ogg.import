@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c3pjmk44m3pfk"
+path="res://.godot/imported/well_done.ogg-0cb2b76bf2c2f6694080782631a4fdf4.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 1/Audio/well_done.ogg"
+dest_files=["res://.godot/imported/well_done.ogg-0cb2b76bf2c2f6694080782631a4fdf4.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

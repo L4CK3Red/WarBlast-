@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dnmg2cbl0mp0e"
+path="res://.godot/imported/metalLatch.ogg-9750fccf8a9a13d22a9f96c2a544154b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/RPG Audio/Audio/metalLatch.ogg"
+dest_files=["res://.godot/imported/metalLatch.ogg-9750fccf8a9a13d22a9f96c2a544154b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

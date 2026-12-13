@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ke4iaw2mo2bi"
+path="res://.godot/imported/planet_pluto.ogg-4281d8c03670a64d24dc4f237e648bfa.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 1/Audio/planet_pluto.ogg"
+dest_files=["res://.godot/imported/planet_pluto.ogg-4281d8c03670a64d24dc4f237e648bfa.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

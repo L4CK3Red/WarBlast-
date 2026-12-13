@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dqewfvys235tv"
+path="res://.godot/imported/Retro Beat.ogg-ab13b314acff729eeb7899b7304e401c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Music Loops/Retro/Retro Beat.ogg"
+dest_files=["res://.godot/imported/Retro Beat.ogg-ab13b314acff729eeb7899b7304e401c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

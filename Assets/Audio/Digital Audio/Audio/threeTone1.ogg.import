@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://brmcxwwjl3h7d"
+path="res://.godot/imported/threeTone1.ogg-080d93aa9cd4744de5f871edd9c4aa2e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Digital Audio/Audio/threeTone1.ogg"
+dest_files=["res://.godot/imported/threeTone1.ogg-080d93aa9cd4744de5f871edd9c4aa2e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bkkptebp30oa2"
+path="res://.godot/imported/Flowing Rocks.ogg-537faffaba285bd23c4439342475642c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Music Loops/Loops/Flowing Rocks.ogg"
+dest_files=["res://.godot/imported/Flowing Rocks.ogg-537faffaba285bd23c4439342475642c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

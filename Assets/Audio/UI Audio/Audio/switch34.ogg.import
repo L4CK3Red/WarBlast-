@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://biilm27lyogyr"
+path="res://.godot/imported/switch34.ogg-9808defb48507d38cd2e168be2fbf95e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/UI Audio/Audio/switch34.ogg"
+dest_files=["res://.godot/imported/switch34.ogg-9808defb48507d38cd2e168be2fbf95e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

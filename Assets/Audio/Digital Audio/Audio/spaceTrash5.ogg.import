@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dmlfkf0yw4s8b"
+path="res://.godot/imported/spaceTrash5.ogg-711538ee900a49cd66566b53dc2f799e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Digital Audio/Audio/spaceTrash5.ogg"
+dest_files=["res://.godot/imported/spaceTrash5.ogg-711538ee900a49cd66566b53dc2f799e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://qauklqs6yalc"
+path="res://.godot/imported/time.ogg-76b50332e989c3897fc4354ef65ba1f0.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack Fighter/Audio/time.ogg"
+dest_files=["res://.godot/imported/time.ogg-76b50332e989c3897fc4354ef65ba1f0.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

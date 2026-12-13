@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cx3e1o05jhl33"
+path="res://.godot/imported/clothBelt2.ogg-63eabb1b7e798ebf01a44c63f5bce324.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/RPG Audio/Audio/clothBelt2.ogg"
+dest_files=["res://.godot/imported/clothBelt2.ogg-63eabb1b7e798ebf01a44c63f5bce324.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

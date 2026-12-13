@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://k2wb5gq7qnxa"
+path="res://.godot/imported/supressingFire.ogg-0bec9e5c0fb4fae5472a66d0b56c4ddd.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/supressingFire.ogg"
+dest_files=["res://.godot/imported/supressingFire.ogg-0bec9e5c0fb4fae5472a66d0b56c4ddd.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

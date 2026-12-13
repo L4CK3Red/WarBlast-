@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cvnmc6uxtvmt0"
+path="res://.godot/imported/north.ogg-442e2c547ff4d554a5c877ffe5c9339b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/north.ogg"
+dest_files=["res://.godot/imported/north.ogg-442e2c547ff4d554a5c877ffe5c9339b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

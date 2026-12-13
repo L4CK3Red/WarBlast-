@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bttkg2drbd5am"
+path="res://.godot/imported/sinkWater4.ogg-1ca85268e9f1a6737337cb1fc12d73f9.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Foley Sounds/Audio/Water/sinkWater4.ogg"
+dest_files=["res://.godot/imported/sinkWater4.ogg-1ca85268e9f1a6737337cb1fc12d73f9.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

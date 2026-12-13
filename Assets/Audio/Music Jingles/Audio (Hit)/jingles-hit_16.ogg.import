@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://8jusx51583p4"
+path="res://.godot/imported/jingles-hit_16.ogg-02352d2f0346e9a2ac598954d4814a29.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Music Jingles/Audio (Hit)/jingles-hit_16.ogg"
+dest_files=["res://.godot/imported/jingles-hit_16.ogg-02352d2f0346e9a2ac598954d4814a29.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

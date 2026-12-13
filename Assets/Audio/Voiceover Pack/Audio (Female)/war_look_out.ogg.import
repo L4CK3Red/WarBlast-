@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d1yj1qyip886v"
+path="res://.godot/imported/war_look_out.ogg-a27e1dd3af990a23a25c2775beac0824.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack/Audio (Female)/war_look_out.ogg"
+dest_files=["res://.godot/imported/war_look_out.ogg-a27e1dd3af990a23a25c2775beac0824.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bqyqabai3nxn"
+path="res://.godot/imported/war_sniper.ogg-f58875dc792efece11ed38ecdbe7aa8a.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack/Audio (Female)/war_sniper.ogg"
+dest_files=["res://.godot/imported/war_sniper.ogg-f58875dc792efece11ed38ecdbe7aa8a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

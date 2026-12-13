@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://rtsrglh1berk"
+path="res://.godot/imported/east.ogg-e9a2627fde3d78ba2ec4fbedf84a08cc.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/east.ogg"
+dest_files=["res://.godot/imported/east.ogg-e9a2627fde3d78ba2ec4fbedf84a08cc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

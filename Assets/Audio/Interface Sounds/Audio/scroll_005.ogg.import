@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dkddavadibyif"
+path="res://.godot/imported/scroll_005.ogg-f98bcea2a0741a32db193e821e5fc5bf.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Interface Sounds/Audio/scroll_005.ogg"
+dest_files=["res://.godot/imported/scroll_005.ogg-f98bcea2a0741a32db193e821e5fc5bf.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

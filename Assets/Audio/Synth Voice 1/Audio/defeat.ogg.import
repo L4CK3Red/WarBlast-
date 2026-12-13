@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ca4t0d4akt5si"
+path="res://.godot/imported/defeat.ogg-c6f7353c93353e305a82643db2a9b026.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 1/Audio/defeat.ogg"
+dest_files=["res://.godot/imported/defeat.ogg-c6f7353c93353e305a82643db2a9b026.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cua4ds0f3ltci"
+path="res://.godot/imported/metalClick.ogg-1b62467ce9eb6af431c4c814042cf472.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/RPG Audio/Audio/metalClick.ogg"
+dest_files=["res://.godot/imported/metalClick.ogg-1b62467ce9eb6af431c4c814042cf472.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

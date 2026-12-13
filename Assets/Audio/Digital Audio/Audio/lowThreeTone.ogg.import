@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://thapaxn3gvxg"
+path="res://.godot/imported/lowThreeTone.ogg-df752f9043978bbc35db9211a4604cde.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Digital Audio/Audio/lowThreeTone.ogg"
+dest_files=["res://.godot/imported/lowThreeTone.ogg-df752f9043978bbc35db9211a4604cde.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

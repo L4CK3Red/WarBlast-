@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b1d5ow263pvae"
+path="res://.godot/imported/Reggae ident.ogg-16db36f8d60081668853734a825f330b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Music Loops/Idents/Reggae ident.ogg"
+dest_files=["res://.godot/imported/Reggae ident.ogg-16db36f8d60081668853734a825f330b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://52fjxtiqqvp5"
+path="res://.godot/imported/dice-throw-1.ogg-79c64d4f15a878a1d5f6ba19ac47eb78.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Casino Audio/Audio/dice-throw-1.ogg"
+dest_files=["res://.godot/imported/dice-throw-1.ogg-79c64d4f15a878a1d5f6ba19ac47eb78.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cegsoaly3wt4w"
+path="res://.godot/imported/fall2.ogg-559d76b9fcb5874e85372da0e32a7ec9.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Retro Sounds 2/Audio/fall2.ogg"
+dest_files=["res://.godot/imported/fall2.ogg-559d76b9fcb5874e85372da0e32a7ec9.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

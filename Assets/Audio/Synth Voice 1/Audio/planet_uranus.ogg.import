@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://wiyy4jkn7v41"
+path="res://.godot/imported/planet_uranus.ogg-3fa411d7db1fbcbd04f6cd2034ae81c1.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 1/Audio/planet_uranus.ogg"
+dest_files=["res://.godot/imported/planet_uranus.ogg-3fa411d7db1fbcbd04f6cd2034ae81c1.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

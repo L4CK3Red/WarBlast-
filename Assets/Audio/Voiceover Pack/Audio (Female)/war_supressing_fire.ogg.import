@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b8xvgyen7mxtt"
+path="res://.godot/imported/war_supressing_fire.ogg-14b4638d8da4a6be7ce8b56558621533.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack/Audio (Female)/war_supressing_fire.ogg"
+dest_files=["res://.godot/imported/war_supressing_fire.ogg-14b4638d8da4a6be7ce8b56558621533.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

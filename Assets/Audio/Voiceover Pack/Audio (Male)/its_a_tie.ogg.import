@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ca5841j7lxto7"
+path="res://.godot/imported/its_a_tie.ogg-6851d6c732c82437acfa190d1180ffed.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack/Audio (Male)/its_a_tie.ogg"
+dest_files=["res://.godot/imported/its_a_tie.ogg-6851d6c732c82437acfa190d1180ffed.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

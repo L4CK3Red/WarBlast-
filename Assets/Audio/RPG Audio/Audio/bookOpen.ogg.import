@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c8hy7b8p2b6c6"
+path="res://.godot/imported/bookOpen.ogg-ebf0d166cbcef1266fa8e8c27d84793a.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/RPG Audio/Audio/bookOpen.ogg"
+dest_files=["res://.godot/imported/bookOpen.ogg-ebf0d166cbcef1266fa8e8c27d84793a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://botwce6u2uqcn"
+path="res://.godot/imported/Sad Descent.ogg-8c48df25a8c57e902789cf19e32a4bc4.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Music Loops/Loops/Sad Descent.ogg"
+dest_files=["res://.godot/imported/Sad Descent.ogg-8c48df25a8c57e902789cf19e32a4bc4.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

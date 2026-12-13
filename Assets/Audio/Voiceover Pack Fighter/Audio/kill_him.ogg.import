@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bv05r53xkkdso"
+path="res://.godot/imported/kill_him.ogg-d87eca6a3632e02c4cd424c2549695ff.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack Fighter/Audio/kill_him.ogg"
+dest_files=["res://.godot/imported/kill_him.ogg-d87eca6a3632e02c4cd424c2549695ff.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

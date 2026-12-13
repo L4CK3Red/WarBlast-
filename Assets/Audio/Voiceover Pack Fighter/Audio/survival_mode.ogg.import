@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b5pgpkkbop8tm"
+path="res://.godot/imported/survival_mode.ogg-8e9d4f0867e672e35eff1e8e232b9bc1.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack Fighter/Audio/survival_mode.ogg"
+dest_files=["res://.godot/imported/survival_mode.ogg-8e9d4f0867e672e35eff1e8e232b9bc1.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

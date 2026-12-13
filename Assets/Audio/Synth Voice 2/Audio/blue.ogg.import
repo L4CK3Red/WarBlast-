@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://chlsuc2nwi1hw"
+path="res://.godot/imported/blue.ogg-dc16ec2a309c4e87ac46de640229db0d.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/blue.ogg"
+dest_files=["res://.godot/imported/blue.ogg-dc16ec2a309c4e87ac46de640229db0d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

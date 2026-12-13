@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dncmcsi2h830t"
+path="res://.godot/imported/buildingComplete.ogg-c4098964541ce4b80c81ee3ba8c48b9e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/buildingComplete.ogg"
+dest_files=["res://.godot/imported/buildingComplete.ogg-c4098964541ce4b80c81ee3ba8c48b9e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

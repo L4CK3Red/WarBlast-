@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bq4i5l850iuhm"
+path="res://.godot/imported/objectiveFailed.ogg-662162b2dde1375ef8a900213d83ed64.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/objectiveFailed.ogg"
+dest_files=["res://.godot/imported/objectiveFailed.ogg-662162b2dde1375ef8a900213d83ed64.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

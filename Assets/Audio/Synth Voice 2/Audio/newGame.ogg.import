@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c6wc6hfwn32qy"
+path="res://.godot/imported/newGame.ogg-cbfdf3a845c5b9dfae758bb1d2523359.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/newGame.ogg"
+dest_files=["res://.godot/imported/newGame.ogg-cbfdf3a845c5b9dfae758bb1d2523359.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

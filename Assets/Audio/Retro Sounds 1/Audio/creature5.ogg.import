@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://efurc63qwphr"
+path="res://.godot/imported/creature5.ogg-ae3a694f0e75de8abd2dc785f1a7e2de.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Retro Sounds 1/Audio/creature5.ogg"
+dest_files=["res://.godot/imported/creature5.ogg-ae3a694f0e75de8abd2dc785f1a7e2de.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

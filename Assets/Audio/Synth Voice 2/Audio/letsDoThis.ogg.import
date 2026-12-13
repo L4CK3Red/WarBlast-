@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cpbjey6jmltoi"
+path="res://.godot/imported/letsDoThis.ogg-dc9e522c433ceb379484fc783141891f.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/letsDoThis.ogg"
+dest_files=["res://.godot/imported/letsDoThis.ogg-dc9e522c433ceb379484fc783141891f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

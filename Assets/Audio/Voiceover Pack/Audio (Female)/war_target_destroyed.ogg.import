@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ch6ao1iydnd2h"
+path="res://.godot/imported/war_target_destroyed.ogg-9fe9d9626f76fe72df08c787b8dd5d2c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack/Audio (Female)/war_target_destroyed.ogg"
+dest_files=["res://.godot/imported/war_target_destroyed.ogg-9fe9d9626f76fe72df08c787b8dd5d2c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

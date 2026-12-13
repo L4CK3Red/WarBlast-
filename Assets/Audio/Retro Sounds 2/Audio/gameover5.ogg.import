@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bkoryj2i6mff0"
+path="res://.godot/imported/gameover5.ogg-c56aa47a5bd4651a7f7947216755062e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Retro Sounds 2/Audio/gameover5.ogg"
+dest_files=["res://.godot/imported/gameover5.ogg-c56aa47a5bd4651a7f7947216755062e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

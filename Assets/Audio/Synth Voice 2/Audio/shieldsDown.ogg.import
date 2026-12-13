@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://q75a4jd8avqa"
+path="res://.godot/imported/shieldsDown.ogg-02385bb2e49f7b87dbc5c1653b73d00d.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/shieldsDown.ogg"
+dest_files=["res://.godot/imported/shieldsDown.ogg-02385bb2e49f7b87dbc5c1653b73d00d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

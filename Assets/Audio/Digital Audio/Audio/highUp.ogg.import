@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c1oldn6xgv3c1"
+path="res://.godot/imported/highUp.ogg-82672e269a532f64a334b2cdd8da38b6.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Digital Audio/Audio/highUp.ogg"
+dest_files=["res://.godot/imported/highUp.ogg-82672e269a532f64a334b2cdd8da38b6.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

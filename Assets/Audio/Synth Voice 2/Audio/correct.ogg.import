@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dvkmm37qnfn08"
+path="res://.godot/imported/correct.ogg-c8f3fe0c57c0f0fae2a269e89188889c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/correct.ogg"
+dest_files=["res://.godot/imported/correct.ogg-c8f3fe0c57c0f0fae2a269e89188889c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bnp80b8dvygkk"
+path="res://.godot/imported/stunned.ogg-50ec1df885b67512bf1b4afe52a75ed3.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/stunned.ogg"
+dest_files=["res://.godot/imported/stunned.ogg-50ec1df885b67512bf1b4afe52a75ed3.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

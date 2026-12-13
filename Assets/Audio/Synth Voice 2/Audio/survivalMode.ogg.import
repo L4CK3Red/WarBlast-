@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cqm421bmd3bpw"
+path="res://.godot/imported/survivalMode.ogg-6a724e4e465902bdbee362411b0ae7b5.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/survivalMode.ogg"
+dest_files=["res://.godot/imported/survivalMode.ogg-6a724e4e465902bdbee362411b0ae7b5.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

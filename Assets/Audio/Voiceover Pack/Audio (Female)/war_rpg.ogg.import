@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://kpb610ah7glv"
+path="res://.godot/imported/war_rpg.ogg-96b9c03795860be242e66d180dcfb089.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack/Audio (Female)/war_rpg.ogg"
+dest_files=["res://.godot/imported/war_rpg.ogg-96b9c03795860be242e66d180dcfb089.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

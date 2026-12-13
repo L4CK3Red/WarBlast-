@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cn8yl0rs3f5xt"
+path="res://.godot/imported/war_go_go_go.ogg-1d36e472c4d2f4bda339fca7c0f007ef.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack/Audio (Female)/war_go_go_go.ogg"
+dest_files=["res://.godot/imported/war_go_go_go.ogg-1d36e472c4d2f4bda339fca7c0f007ef.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

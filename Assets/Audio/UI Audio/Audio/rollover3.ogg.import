@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bybcyrlqppfr4"
+path="res://.godot/imported/rollover3.ogg-764e999d30b1a4945ebf964d93be4570.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/UI Audio/Audio/rollover3.ogg"
+dest_files=["res://.godot/imported/rollover3.ogg-764e999d30b1a4945ebf964d93be4570.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

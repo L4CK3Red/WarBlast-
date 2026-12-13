@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bil7os4icuc1c"
+path="res://.godot/imported/itsATie.ogg-a4eab09f2ab98ff69a168945faec4b17.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/itsATie.ogg"
+dest_files=["res://.godot/imported/itsATie.ogg-a4eab09f2ab98ff69a168945faec4b17.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

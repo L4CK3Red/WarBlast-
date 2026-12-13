@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://qkv6mxrlpi1m"
+path="res://.godot/imported/insertCoin.ogg-02b412aed1ac4217e0aa86c0b7105d1d.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/insertCoin.ogg"
+dest_files=["res://.godot/imported/insertCoin.ogg-02b412aed1ac4217e0aa86c0b7105d1d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

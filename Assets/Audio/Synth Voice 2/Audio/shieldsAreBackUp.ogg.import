@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://xq2w8ejufrtb"
+path="res://.godot/imported/shieldsAreBackUp.ogg-8660751039d09d945a428439ec5f6133.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/shieldsAreBackUp.ogg"
+dest_files=["res://.godot/imported/shieldsAreBackUp.ogg-8660751039d09d945a428439ec5f6133.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

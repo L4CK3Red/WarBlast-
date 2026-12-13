@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dh4m0k81v3qp6"
+path="res://.godot/imported/playerLost.ogg-bb3a614ab2f3553560a3128ef04076ad.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/playerLost.ogg"
+dest_files=["res://.godot/imported/playerLost.ogg-bb3a614ab2f3553560a3128ef04076ad.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

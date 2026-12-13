@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://0kg1hxtqvs6t"
+path="res://.godot/imported/watchMyBack.ogg-e0d5bdbde74742dfc399f2ad3fce09ea.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/watchMyBack.ogg"
+dest_files=["res://.godot/imported/watchMyBack.ogg-e0d5bdbde74742dfc399f2ad3fce09ea.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

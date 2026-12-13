@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cnpbsc8u7urw"
+path="res://.godot/imported/saturn.ogg-a92f4986db6d5558abe69f59b994d01b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/saturn.ogg"
+dest_files=["res://.godot/imported/saturn.ogg-a92f4986db6d5558abe69f59b994d01b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

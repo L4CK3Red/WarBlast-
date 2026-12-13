@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://coar3rba5h4t6"
+path="res://.godot/imported/paused.ogg-73e39f887b1f81a016fe977139bd434d.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 1/Audio/paused.ogg"
+dest_files=["res://.godot/imported/paused.ogg-73e39f887b1f81a016fe977139bd434d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

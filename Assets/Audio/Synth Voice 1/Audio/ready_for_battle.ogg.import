@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cdtq7ggsm1boc"
+path="res://.godot/imported/ready_for_battle.ogg-a839b4d9cf8bc65aaf3fd08b380c517e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 1/Audio/ready_for_battle.ogg"
+dest_files=["res://.godot/imported/ready_for_battle.ogg-a839b4d9cf8bc65aaf3fd08b380c517e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

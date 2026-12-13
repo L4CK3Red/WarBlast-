@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d1bqix1sr1634"
+path="res://.godot/imported/Space Cadet.ogg-1318e48ba3c4e8563e6695369ab63f3d.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Music Loops/Loops/Space Cadet.ogg"
+dest_files=["res://.godot/imported/Space Cadet.ogg-1318e48ba3c4e8563e6695369ab63f3d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

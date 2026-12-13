@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://od0hb604h74k"
+path="res://.godot/imported/upgrade.ogg-7c359fb9237605317ff1f579608ec7cc.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 1/Audio/upgrade.ogg"
+dest_files=["res://.godot/imported/upgrade.ogg-7c359fb9237605317ff1f579608ec7cc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

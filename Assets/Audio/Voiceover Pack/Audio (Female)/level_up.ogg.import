@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://thc8qr62n035"
+path="res://.godot/imported/level_up.ogg-35ef1c0bc2a11939a7fbf69e0583f50b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Voiceover Pack/Audio (Female)/level_up.ogg"
+dest_files=["res://.godot/imported/level_up.ogg-35ef1c0bc2a11939a7fbf69e0583f50b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

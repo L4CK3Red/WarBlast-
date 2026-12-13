@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d0ekqlof8k66x"
+path="res://.godot/imported/southWest.ogg-c8e68d265932eb8b82a4c1b553078bfc.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Synth Voice 2/Audio/southWest.ogg"
+dest_files=["res://.godot/imported/southWest.ogg-c8e68d265932eb8b82a4c1b553078bfc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
