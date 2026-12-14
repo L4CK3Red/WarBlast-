@@ -128,6 +128,7 @@ func on_round_start() -> void:
 		_shop_arcade()  # цель выберет _decide: в первый кадр навигация ещё не готова
 		return
 	_assign()
+	_repath = 0.0  # в первый кадр навигации ещё нет или она от прошлой карты: путь найдём заново на старте
 	_shop()
 
 
@@ -1338,7 +1339,7 @@ func _steer(delta: float) -> void:
 		_stuck_t = 0.0
 		return
 	var move := Vector3.ZERO
-	if not _arrived() and not path.is_empty():
+	if not _arrived():
 		_repath -= delta
 		if _repath <= 0.0:
 			_find_path()
