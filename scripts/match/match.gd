@@ -49,8 +49,8 @@ var score := [0, 0]
 var losses := [0, 0]
 var wins_needed := 7
 var swapped := false
-## План атаки на раунд: точка и секунда, когда группа идёт в наступление.
-var plan := {site = "A", go = 20.0}
+## План атаки на раунд: точка, на которую идёт группа.
+var plan := {site = "A"}
 var contacts := {}                       # команда → [{pos, time, site}]
 var smokes := []                         # [{pos, from, until}]
 var pickups: Array[Pickup] = []
@@ -314,7 +314,7 @@ func _next_round() -> void:
 		c.repair()
 	_show_buy_zone()
 	bomb.reset()
-	plan = {site = ["A", "B"].pick_random(), go = randf_range(14.0, 32.0)}
+	plan = {site = ["A", "B"].pick_random()}
 	for team in 2:
 		var pts: Array = map.spawns[team].slice(0, 5)
 		pts.shuffle()

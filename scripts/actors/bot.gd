@@ -10,6 +10,7 @@ const SIGHT := 85.0
 const MEMORY := 5.0
 
 const FLARE_REACH := 42.0
+const GATHER := 3.0                      # дольше этого на точке сбора никого не ждём, секунд
 
 var cfg := {}
 
@@ -30,6 +31,7 @@ var route: Array = []
 var route_i := 0
 var lurker := false
 var home := "mid"                        # за какую зону отвечает в обороне
+var _gather_t := 0.0                      # до какого времени ждёт своих на точке сбора, 0 — ещё не дошёл
 var rotated := ""                        # куда переместился на помощь
 
 # Тактика
@@ -100,6 +102,7 @@ func on_round_start() -> void:
 	path = PackedVector3Array()
 	job = Job.IDLE
 	rotated = ""
+	_gather_t = 0.0
 	_think = randf() * 0.15
 	_nade_t = game.now + randf_range(4.0, 12.0)
 	_stuck_pos = global_position
@@ -252,7 +255,8 @@ func _take_hold(zone: String) -> void:
 	list.shuffle()
 	var pick: Array = list[0]
 	for h in list:
-		var free := true
+		# С места на место, а не туда же
+		var free: bool = list.size() < 2 or h[0].distance_to(global_position) > 1.5
 		for o in game.actors:
 			if o != self and o is Bot and o.alive and o.team == team and o.job == Job.HOLD and o.goal.distance_to(h[0]) < 1.5:
 				free = false
@@ -262,7 +266,7 @@ func _take_hold(zone: String) -> void:
 	job = Job.HOLD
 	look = pick[1] + Vector3(0, 1.4, 0)
 	_go(pick[0])
-	_hold_pick = game.now + randf_range(16.0, 32.0)
+	_hold_pick = game.now + randf_range(4.0, 8.0)
 
 
 func _roam() -> void:
@@ -293,7 +297,8 @@ func _patrol() -> bool:
 	_next = Vector3.INF
 	if index % 2 == 1:
 		for o in alive_mates():
-			if o.index == index - 1 and o.global_position.distance_to(global_position) < 45.0:
+			# За стоящим не ходим, иначе встанем рядом
+			if o.index == index - 1 and o.ground_speed() > 1.5 and o.global_position.distance_to(global_position) < 45.0:
 				var back: Vector3 = o.global_position + Basis(Vector3.UP, o.yaw) * Vector3(1.6, 0, 2.6)
 				_follow_t = game.now + 1.0
 				_go(_on_nav(back))
@@ -870,7 +875,7 @@ func _decide() -> void:
 			elif randf() < cfg.wit and not path.is_empty():
 				job = Job.HOLD
 				look = _watch_dir()
-				_hold_pick = game.now + (2.0 if _follow_t > 0.0 else randf_range(4.0, 8.0))
+				_hold_pick = game.now + (0.3 if _follow_t > 0.0 else randf_range(1.5, 3.5))
 			elif _follow_t == 0.0:
 				_roam()
 		return
@@ -897,7 +902,6 @@ func _decide() -> void:
 
 func _attack() -> void:
 	var site: String = game.plan.site
-	var rushing: bool = game.phase_time > game.plan.go or game.time_left < 40.0
 	if has_bomb and game.map.site_at(global_position) != "" and (job == Job.PLANT or _arrived()):
 		job = Job.PLANT
 		goal = global_position
@@ -912,8 +916,8 @@ func _attack() -> void:
 	if job == Job.ROUTE:
 		if not _arrived():
 			return
-		# Ждём остальных на точке сбора, потом заходим вместе.
-		if route_i == 0 and not rushing and not lurker:
+		# Недолго ждём отставших на точке сбора, потом заходим вместе.
+		if route_i == 0 and not lurker and _gathering():
 			look = route[1] + Vector3(0, 1.4, 0) if route.size() > 1 else game.map.sites[site].center
 			return
 		route_i += 1
@@ -940,6 +944,15 @@ func _attack() -> void:
 		_take_hold(site)
 
 
+## Есть ли кого ждать: свои ещё идут к точке сбора, и время ожидания не вышло.
+func _gathering() -> bool:
+	if _gather_t == 0.0:
+		_gather_t = game.now + GATHER
+	if game.now > _gather_t or target_seen:
+		return false
+	return alive_mates().any(func(o): return o is Bot and not o.lurker and o.job == Job.ROUTE and o.route_i == 0 and o._gather_t == 0.0)
+
+
 func _guard_bomb() -> void:
 	var s := game.bomb.site
 	if job != Job.HOLD or goal.distance_to(game.bomb.global_position) > 26.0:
@@ -960,7 +973,7 @@ func _defend() -> void:
 						game.radio(self, "war_call_for_backup", "Иду на " + s)
 	if job != Job.HOLD:
 		_take_hold(home if rotated == "" else rotated)
-	elif _arrived() and game.now > _hold_pick and game.now - last_time > 6.0:
+	elif _arrived() and game.now > _hold_pick and game.now - last_time > 3.0:
 		_take_hold(home if rotated == "" else rotated)
 
 
