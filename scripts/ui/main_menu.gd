@@ -239,7 +239,7 @@ func _pick_map(i: int) -> void:
 
 func _refresh_length() -> void:
 	var l: Dictionary = Game.LENGTHS[Game.setup.length]
-	_length_note.text = ["До %d выигранных раундов" % l.wins, "До %d фрагов" % l.frags, "До %d очков за точки" % l.points, "По %d жизней у команды" % l.tickets][Game.setup.mode]
+	_length_note.text = ["До %d выигранных раундов" % l.wins, "До %d фрагов" % l.frags, "До %d очков за точки" % l.points, "По %d жизней у команды" % l.tickets, "Продержаться %d волн" % l.waves][Game.setup.mode]
 
 
 func _overlay(c: Control) -> void:

@@ -17,6 +17,9 @@ const BATTLE_RESPAWN := 5.0
 const BATTLE_SIZE := 15                  # бойцов в команде в большой битве
 ## Классы ботов в большой битве по номеру бойца: шесть штурмовиков, три медика, четыре инженера, два снайпера
 const ROLE_MIX := [0, 2, 1, 3, 0, 2, 0, 1, 0, 2, 3, 0, 1, 2, 0]
+const ZOMBIE_BREAK := 10.0               # пауза между волнами зомби
+const ZOMBIE_FIRST := 6.0                # до первой волны
+const CORPSE_TIME := 8.0                 # сколько лежит убитый зомби
 const FLARE_PAUSE := 180.0               # через сколько секунд снова дают флаер в режимах с возрождением
 const MAX_MONEY := 16000
 const START_MONEY := 800
@@ -60,6 +63,12 @@ var stations: Array[Station] = []         # аптечки, ящики и дат
 var weather: Weather                     # null в ясную погоду
 var tanks: Array[Tank] = []              # танки обеих команд, если они есть на карте
 var flaks: Array[Flak] = []              # зенитки на базах
+var wave := 0                            # номер идущей волны зомби
+var zombies_left := 0                    # зомби волны, которые ещё не вышли
+var wave_break := 0.0                    # сколько ещё до следующей волны
+var _spawn_t := 0.0
+var _zombie_no := 0
+var _corpses: Array[Actor] = []
 var _bot_flare := [0.0, 0.0]             # когда боты команды снова могут взять флаер
 var autoplay := false                    # все десять — боты (для проверки)
 var last_winner := -1
@@ -75,7 +84,7 @@ func start() -> void:
 	# В большой битве втрое больше бойцов, поэтому считаем их реже
 	Engine.physics_ticks_per_second = 80 if battle() else 120
 	var cfg: Dictionary = Game.LENGTHS[Game.setup.length]
-	wins_needed = [cfg.wins, cfg.frags, cfg.points, cfg.tickets][mode]
+	wins_needed = [cfg.wins, cfg.frags, cfg.points, cfg.tickets, cfg.waves][mode]
 	map = load(Game.MAPS[Game.setup.map].script).new()
 	add_child(map)
 	map.setup(true)
@@ -100,13 +109,15 @@ func start() -> void:
 	add_child(spectator)
 
 	var my_team: int = Game.setup.team
-	if my_team < 0 or my_team > 1:
+	if zombie():
+		my_team = Game.CT  # зомби всегда по другую сторону
+	elif my_team < 0 or my_team > 1:
 		my_team = randi() % 2
 	var names := [NAMES[0].duplicate(), NAMES[1].duplicate()]
 	names[0].shuffle()
 	names[1].shuffle()
 	for team in 2:
-		for i in team_size():
+		for i in (0 if zombie() and team == Game.T else team_size()):
 			var a: Actor
 			if team == my_team and i == 0 and not autoplay:
 				player = Player.new()
@@ -164,6 +175,10 @@ func arcade() -> bool:
 
 func battle() -> bool:
 	return mode == Game.MODE_BATTLE
+
+
+func zombie() -> bool:
+	return mode == Game.MODE_ZOMBIE
 
 
 func team_size() -> int:
@@ -388,7 +403,9 @@ func _physics_process(delta: float) -> void:
 					if not mates.is_empty():
 						radio(mates.pick_random(), "war_go_go_go", "Пошли, пошли!", true)
 		Phase.LIVE:
-			if arcade():
+			if zombie():
+				_tick_zombie(delta)
+			elif arcade():
 				_tick_arcade(delta)
 			elif bomb.state != Bomb.State.PLANTED and time_left <= 0.0:
 				end_round(Game.CT, "Время вышло")
@@ -441,7 +458,7 @@ func _check_wipe() -> void:
 func _start_arcade() -> void:
 	_show_buy_zone()
 	phase = Phase.LIVE
-	time_left = [0.0, TDM_TIME, ZONES_TIME, BATTLE_TIME][mode]
+	time_left = [0.0, TDM_TIME, ZONES_TIME, BATTLE_TIME, 0.0][mode]
 	if battle():
 		score = [wins_needed, wins_needed]
 	for a in actors:
@@ -449,11 +466,15 @@ func _start_arcade() -> void:
 		a.on_round_start()
 	hud.new_round()
 	spectator.stop()
+	if zombie():
+		wave_break = ZOMBIE_FIRST
 	if player:
 		Sfx.announce("deathmatch" if mode == Game.MODE_TDM else "begin")
 		if battle():
 			hud.hint("Каждая смерть отнимает у команды жизнь. Держи больше точек, и враг теряет их быстрее")
 			hud.toggle_buy.call_deferred(true)  # выбор класса
+		elif zombie():
+			hud.hint("Отбивайся от волн зомби. Ближе к концу волны бейся плотнее: погибших поднимут только после неё")
 		elif mode == Game.MODE_ZONES:
 			hud.hint("Захватывай точки и держи их. B — магазин, всё бесплатно")
 
@@ -604,6 +625,135 @@ func zone_changed(z: Zones.Zone, team: int, taken: bool) -> void:
 
 func respawn_in(a: Actor) -> float:
 	return maxf(0.0, _respawns.get(a, now) - now)
+
+
+# --- Зомби --------------------------------------------------------------------
+
+## Сколько зомби в волне. Сложность добавляет и убавляет.
+func _wave_size() -> int:
+	return roundi((8 + 4 * wave) * [0.8, 1.0, 1.2, 1.4][Game.setup.difficulty])
+
+
+## Сколько зомби гуляет одновременно: сверх этого ждут своей очереди.
+func _wave_cap() -> int:
+	return mini(14 + 2 * wave, 34)
+
+
+func _pick_kind() -> String:
+	var r := randf()
+	if wave >= 3 and r < minf(0.04 * wave, 0.2):
+		return "brute"
+	if wave >= 2 and r < 0.25 + minf(0.03 * wave, 0.15):
+		return "runner"
+	return "walker"
+
+
+func _tick_zombie(delta: float) -> void:
+	for b in map.breakables:
+		b.tick(delta)
+	for z in _corpses.duplicate():
+		if _respawns.get(z, 0.0) <= now:
+			_corpses.erase(z)
+			_respawns.erase(z)
+			actors.erase(z)
+			z.queue_free()
+	if wave_break > 0.0:
+		wave_break -= delta
+		if wave_break <= 0.0:
+			_begin_wave()
+		return
+	var alive_z := alive_of(Game.T).size()
+	if zombies_left > 0:
+		_spawn_t -= delta
+		if _spawn_t <= 0.0 and alive_z < _wave_cap():
+			_spawn_t = randf_range(0.35, 0.9)
+			zombies_left -= 1
+			_spawn_zombie()
+	elif alive_z == 0:
+		_end_wave()
+
+
+func _begin_wave() -> void:
+	wave += 1
+	zombies_left = _wave_size()
+	score[Game.CT] = wave - 1
+	_spawn_t = 0.0
+	hud.hint("Волна %d из %d: зомби %d" % [wave, wins_needed, zombies_left])
+	if player:
+		Sfx.ui("round_start")
+
+
+func _end_wave() -> void:
+	score[Game.CT] = wave
+	if wave >= wins_needed:
+		_finish(Game.CT)
+		return
+	wave_break = ZOMBIE_BREAK
+	hud.hint("Волна %d отбита. Погибшие встают, патроны и здоровье пополнены" % wave)
+	if player:
+		Sfx.ui("round_win")
+	for a in team_of(Game.CT):
+		if a.alive:
+			a.hp = 100.0
+			a.armor = maxf(a.armor, 100.0)
+			a.helmet = true
+			for it in a.items.values():
+				it.ammo = it.def.mag
+				it.reserve = it.def.reserve
+		else:
+			_arcade_spawn(a)
+			a.on_round_start()
+			if a.is_player:
+				spectator.stop()
+	if player and player.alive:
+		hud.toggle_buy.call_deferred(true)
+
+
+## Зомби выходит там, где его не видно, метрах в тридцати от живых (не ближе 18).
+func _spawn_zombie() -> void:
+	var pts: Array = []
+	for z in map.holds:
+		for h in map.holds[z]:
+			pts.append(h[0])
+	for rt in map.routes.values():
+		for path: Array in rt:
+			pts.append_array(path)
+	pts.append_array(map.spawns[Game.T])
+	pts.shuffle()
+	var humans := alive_of(Game.CT)
+	var best: Vector3 = pts[0]
+	var best_score := -INF
+	for p: Vector3 in pts.slice(0, 24):
+		var s := randf() * 6.0
+		for h in humans:
+			var d := h.global_position.distance_to(p)
+			s -= absf(d - 28.0) * 0.12  # выходят с расстояния метров в тридцать
+			if d < 18.0:
+				s -= (18.0 - d) * 3.0
+			elif clear_line(h.eye_pos(), p + Vector3(0, 1.2, 0)):
+				s -= 12.0
+		if s > best_score:
+			best_score = s
+			best = p
+	best = NavigationServer3D.map_get_closest_point(get_world_3d().navigation_map, best + Vector3(randf_range(-1.5, 1.5), 0, randf_range(-1.5, 1.5)))
+	var z := Zombie.new()
+	z.display_name = "Зомби"
+	z.team = Game.T
+	z.index = _zombie_no
+	_zombie_no += 1
+	z.game = self
+	add_child(z)
+	actors.append(z)
+	z.arise(best, _pick_kind(), wave)
+
+
+func _zombie_died(v: Actor) -> void:
+	if v is Zombie:
+		_corpses.append(v)
+		_respawns[v] = now + CORPSE_TIME
+		return
+	if alive_of(Game.CT).is_empty():
+		_finish(Game.T)
 
 
 # --- Бомба -------------------------------------------------------------------
@@ -830,7 +980,8 @@ func actor_died(v: Actor, by: Actor, weapon: String, head: bool) -> void:
 				h.assists += 1
 				helper = h
 				break
-	hud.kill(by, v, weapon, head, helper)
+	if not v is Zombie:
+		hud.kill(by, v, weapon, head, helper)
 	if by and by.is_player and by != v:
 		Sfx.ui("kill")
 		if by.round_kills == 3 and mode == Game.MODE_BOMB:
@@ -839,7 +990,9 @@ func actor_died(v: Actor, by: Actor, weapon: String, head: bool) -> void:
 		radio(by, "war_target_destroyed", "Минус один!")
 	if v.is_player:
 		spectator.begin(v, by)
-	if arcade() and phase == Phase.LIVE:
+	if zombie():
+		_zombie_died(v)
+	elif arcade() and phase == Phase.LIVE:
 		_respawns[v] = now + (BATTLE_RESPAWN if battle() else RESPAWN)
 		if battle():
 			score[v.team] -= 1

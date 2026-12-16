@@ -32,6 +32,7 @@ var team := Game.T
 var index := 0
 var display_name := ""
 var is_player := false
+var undead := false                              # зомби: свой вид, оружия в руках нет
 var voice := 0
 
 var hp := 100.0
@@ -158,7 +159,7 @@ func spawn(pos: Vector3, look: Vector3) -> void:
 	_col.disabled = false
 	boost_until = 0.0
 	marked_until = 0.0
-	model.setup(team, index, role)
+	model.setup(team, index, role, undead)
 	if is_player:
 		model.set_shadow_only(true)
 	show()

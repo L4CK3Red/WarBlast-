@@ -17,6 +17,7 @@ var skeleton: Skeleton3D
 var player: AnimationPlayer
 var dead := false
 var ragdoll: Ragdoll
+var undead := false                      # зомби: зелёная кожа, без снаряжения и оружия
 var hidden := false                      # от первого лица видна только тень
 var muzzle := Vector3(0, 0.02, -0.4)
 var _gun: Node3D
@@ -45,7 +46,8 @@ static func _anims() -> AnimationLibrary:
 	return _library
 
 
-func setup(team: int, index: int, role := -1) -> void:
+func setup(team: int, index: int, role := -1, zombie := false) -> void:
+	undead = zombie
 	for c in get_children():
 		c.free()
 	_extras.clear()
@@ -62,6 +64,8 @@ func setup(team: int, index: int, role := -1) -> void:
 	var m := StandardMaterial3D.new()
 	m.albedo_texture = load(ROOT + "Skins/" + SKINS[team][index % 5] + ".png")
 	m.roughness = 0.9
+	if undead:
+		m.albedo_color = Color(0.55, 0.78, 0.5)
 	m.rim_enabled = true
 	m.rim = 0.35
 	m.rim_tint = 0.6
@@ -69,7 +73,9 @@ func setup(team: int, index: int, role := -1) -> void:
 	_mesh.extra_cull_margin = 6.0          # тело может отлететь от места смерти
 
 	var col: Color = Game.TEAM_COLOR[team]
-	if team == Game.CT:
+	if undead:
+		pass
+	elif team == Game.CT:
 		_attach("military-helmet", "Head", Vector3(0, 3.36, 0.0), Color("2f6fb0"), 1.08)
 		_attach("military-backpack", "UpperChest", Vector3(0, 1.95, -0.26), Color("eef0f5") if role == 1 else Color("2c4a6e"), 0.8)
 	else:
@@ -138,6 +144,8 @@ func _attach(file: String, bone: String, at: Vector3, tint: Color, s: float) -> 
 
 
 func set_weapon(id: String) -> void:
+	if undead:
+		id = ""
 	if id == _gun_id or skeleton == null:
 		return
 	_gun_id = id

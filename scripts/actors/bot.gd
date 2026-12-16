@@ -269,6 +269,41 @@ func _take_hold(zone: String) -> void:
 	_hold_pick = game.now + randf_range(4.0, 8.0)
 
 
+## Против зомби держимся вместе: позиции выбираем поближе к остальным своим, меняем каждые 4–8 с.
+func _decide_horde() -> void:
+	if job == Job.HOLD:
+		if not target_seen and game.now > _hold_pick:
+			_horde_spot()
+	elif _arrived() or path.is_empty():
+		_horde_spot()
+
+
+func _horde_spot() -> void:
+	var c := global_position
+	var n := 1
+	for o in alive_mates():
+		c += o.global_position
+		n += 1
+	c /= n
+	var best: Array = []
+	var best_score := INF
+	for z in game.map.holds:
+		for h in game.map.holds[z]:
+			var p: Vector3 = h[0]
+			if p.distance_to(global_position) < 1.5 or alive_mates().any(func(o): return o is Bot and o.goal.distance_to(p) < 1.5):
+				continue
+			var s: float = p.distance_to(c) + randf() * 12.0
+			if s < best_score:
+				best_score = s
+				best = h
+	if best.is_empty():
+		return
+	job = Job.HOLD
+	look = best[1] + Vector3(0, 1.4, 0)
+	_go(best[0])
+	_hold_pick = game.now + randf_range(4.0, 8.0)
+
+
 func _roam() -> void:
 	if _patrol():
 		return
@@ -855,6 +890,9 @@ func _decide() -> void:
 		_decide_tank()
 		return
 	if game.phase == Match.Phase.END or _react_first() or _board():
+		return
+	if game.zombie():
+		_decide_horde()
 		return
 	if game.zones:
 		_decide_zones()

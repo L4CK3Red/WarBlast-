@@ -188,7 +188,7 @@ func match_over(winner: int) -> void:
 	var l := UiKit.label("Победа" if won else "Поражение", 46, UiKit.INK, true)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(l)
-	var sc := UiKit.label("%d : %d" % [game.score[mine], game.score[1 - mine]], 46)
+	var sc := UiKit.label("Волн: %d из %d" % [game.score[Game.CT], game.wins_needed] if game.zombie() else "%d : %d" % [game.score[mine], game.score[1 - mine]], 46)
 	sc.add_theme_font_override("font", UiKit.num())
 	head.add_child(sc)
 	v.add_child(head)
@@ -357,6 +357,9 @@ func _paint() -> void:
 
 func _top(s: Vector2) -> void:
 	var c := s.x / 2
+	if game.zombie():
+		_top_zombie(c)
+		return
 	_plate(Rect2(c - 62, 14, 124, 52), Color(0.07, 0.085, 0.12, 0.85))
 	var planted := game.bomb.state == Bomb.State.PLANTED
 	if planted:
@@ -703,7 +706,7 @@ func _hit_cross(c: Vector2) -> void:
 func _feed_draw(s: Vector2) -> void:
 	var y := 24.0
 	for f in _feed:
-		var wn: String = {fall = "падение", bomb = "взрыв", car = "взрыв машины", tank = "танк"}.get(f.weapon, "")
+		var wn: String = {fall = "падение", bomb = "взрыв", car = "взрыв машины", tank = "танк", claw = "когти"}.get(f.weapon, "")
 		if wn == "":
 			wn = Weapons.DB[f.weapon].name
 		if f.head:
@@ -769,6 +772,21 @@ func _observe(s: Vector2, cam: Camera3D) -> void:
 	_text(Vector2(s.x / 2, s.y - 37), "1 полёт   2 за бойцом   3 сверху   ЛКМ/ПКМ сменить бойца   Колесо %s   Q подписи   Ctrl+F в бой" % wheel, 13, SOFT, 2)
 
 
+## Вверху: номер волны, сколько зомби осталось и сколько наших в строю.
+func _top_zombie(c: float) -> void:
+	var left := game.zombies_left + game.alive_of(Game.T).size()
+	_plate(Rect2(c - 100, 14, 200, 52), Color(0.07, 0.085, 0.12, 0.85))
+	_text(Vector2(c, 40), "Волна %d из %d" % [maxi(game.wave, 1), game.wins_needed], 22, W, 2, false, true)
+	if game.wave_break > 0.0:
+		_text(Vector2(c, 58), "Следующая через %d" % ceili(game.wave_break), 14, SOFT, 2)
+	else:
+		_text(Vector2(c, 58), "Зомби: %d" % left, 15, UiKit.RED.lightened(0.3), 2)
+	var team := Game.CT
+	var col: Color = Game.TEAM_COLOR[team]
+	_plate(Rect2(c + 112, 14, 150, 52), Color(col, 0.92))
+	_text(Vector2(c + 187, 46), "В строю %d из %d" % [game.alive_of(team).size(), game.team_size()], 16, Color("161a24"), 2, false, true)
+
+
 func _observe_actor(a: Actor, cam: Camera3D, from_top: bool) -> void:
 	var col: Color = Game.TEAM_COLOR[a.team].lightened(0.25)
 	var area := paint.get_rect().grow(400.0)
@@ -818,7 +836,9 @@ func _gear_text(a: Actor) -> String:
 
 func _spectate(s: Vector2) -> void:
 	var t := game.spectator.target
-	if game.arcade() and game.player:
+	if game.zombie() and game.player:
+		_text(Vector2(s.x / 2, s.y * 0.72), "Тебя поднимут после волны", 24, W, 2, true)
+	elif game.arcade() and game.player:
 		_text(Vector2(s.x / 2, s.y * 0.72), "Возрождение через %d" % ceili(game.respawn_in(game.player)), 24, W, 2, true)
 	if t == null:
 		return
@@ -870,9 +890,9 @@ func _board(c: Control, o: Vector2, w: float, light: bool) -> void:
 	var cols := [["Убийства", 0.52], ["Помощь", 0.65], ["Смерти", 0.78], ["Захваты" if game.zones else "Деньги" if game.mode == Game.MODE_BOMB else "", 0.93]]
 	var y := o.y
 	var first: int = game.player.team if game.player else 1
-	for team in [first, 1 - first]:
+	for team in ([Game.CT] if game.zombie() else [first, 1 - first]):
 		c.draw_rect(Rect2(o.x, y, w, 32), Color(Game.TEAM_COLOR[team], 0.95))
-		c.draw_string(fb, Vector2(o.x + 12, y + 22), "%s   %d" % [Game.TEAM_NAME[team], game.score[team]], 0, -1, 18, Color("161a24"))
+		c.draw_string(fb, Vector2(o.x + 12, y + 22), ("Спецназ   волн %d" % game.score[team] if game.zombie() else "%s   %d" % [Game.TEAM_NAME[team], game.score[team]]), 0, -1, 18, Color("161a24"))
 		for k in cols:
 			c.draw_string(f, Vector2(o.x + w * k[1] - 50, y + 21), k[0], HORIZONTAL_ALIGNMENT_CENTER, 100, 14, Color("161a24"))
 		y += 34
